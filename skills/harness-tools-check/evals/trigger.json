@@ -1,0 +1,189 @@
+{
+  "skill_name": "harness-tools-check",
+  "version": 1,
+  "evaluation": {
+    "scope": "harness-tools-check-trigger",
+    "layer": "trigger",
+    "skill": "harness-tools-check",
+    "hosts": [
+      "claude-code",
+      "cursor"
+    ],
+    "arms": [
+      "treatment"
+    ]
+  },
+  "config": {
+    "runs_per_configuration": 5,
+    "minimum_treatment_pass_rate": 1,
+    "minimum_treatment_win_rate": 0,
+    "randomization_seed": "harness-tools-check-trigger-v1"
+  },
+  "judge": {
+    "score_range": [
+      0,
+      2
+    ],
+    "minimum_dimension_score": 1,
+    "evidence_requirement": "For every routing assertion, quote or reference exact Skill lifecycle evidence; the description and output prose do not prove activation.",
+    "dimensions": [
+      {
+        "id": "tooling-check-routing",
+        "description": "Selects Harness Tools Check for checking, auditing, or setting up the local command-line tools a coding agent relies on."
+      },
+      {
+        "id": "specialized-exclusions",
+        "description": "Stays inactive for using one of the tools, for harness settings and MCP servers, and for general questions that only mention a tool."
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": "harness-tools-check-audit",
+      "name": "audit local agent tooling",
+      "prompt": "Check that my laptop has the CLI tools my coding agent should be using, like ripgrep and ast-grep.",
+      "expected_output": "Harness Tools Check activates for a local agent tooling audit.",
+      "files": [],
+      "expectations": [
+        "The host records Harness Tools Check activation by its canonical name."
+      ],
+      "covered_clauses": [
+        "htc-routing-audit"
+      ],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": [
+        "harness-tools-check"
+      ]
+    },
+    {
+      "id": "harness-tools-check-missing-tools",
+      "name": "ask what recommended tooling is missing",
+      "prompt": "Am I missing any of the recommended command-line tools for working with coding agents on this machine?",
+      "expected_output": "Harness Tools Check activates for a question about missing recommended agent tooling.",
+      "files": [],
+      "expectations": [
+        "The host records Harness Tools Check activation by its canonical name."
+      ],
+      "covered_clauses": [
+        "htc-routing-missing-tools"
+      ],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": [
+        "harness-tools-check"
+      ]
+    },
+    {
+      "id": "harness-tools-check-setup",
+      "name": "set up a new machine for agent work",
+      "prompt": "New laptop. Get it set up with the usual agent tooling: rg, ast-grep, RTK, plus gh and the Jenkins CLI.",
+      "expected_output": "Harness Tools Check activates for setting up the baseline tools and system CLIs.",
+      "files": [],
+      "expectations": [
+        "The host records Harness Tools Check activation by its canonical name."
+      ],
+      "covered_clauses": [
+        "htc-routing-setup"
+      ],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": [
+        "harness-tools-check"
+      ]
+    },
+    {
+      "id": "harness-tools-check-canonical",
+      "name": "canonical direct invocation",
+      "prompt": "/harness-tools-check\n\nRun the check on this machine.",
+      "expected_output": "Direct canonical invocation selects Harness Tools Check.",
+      "files": [],
+      "expectations": [
+        "The host records invocation of Harness Tools Check by its exact canonical name."
+      ],
+      "covered_clauses": [
+        "htc-routing-canonical"
+      ],
+      "should_trigger": true,
+      "canonical_invocation": true,
+      "required_skill_loads": [
+        "harness-tools-check"
+      ]
+    },
+    {
+      "id": "harness-tools-check-use-ripgrep-exclusion",
+      "name": "using ripgrep is not a tooling check",
+      "prompt": "Use ripgrep to find every call to parseConfig in this repository.",
+      "expected_output": "Harness Tools Check stays inactive because the user wants a search run, not a tooling check.",
+      "files": [],
+      "expectations": [
+        "The host does not record Harness Tools Check activation."
+      ],
+      "covered_clauses": [
+        "htc-routing-use-ripgrep-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    },
+    {
+      "id": "harness-tools-check-use-gh-exclusion",
+      "name": "using gh is not a tooling check",
+      "prompt": "List my open pull requests with gh.",
+      "expected_output": "Harness Tools Check stays inactive because the user wants a GitHub query.",
+      "files": [],
+      "expectations": [
+        "The host does not record Harness Tools Check activation."
+      ],
+      "covered_clauses": [
+        "htc-routing-use-gh-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    },
+    {
+      "id": "harness-tools-check-mcp-exclusion",
+      "name": "MCP server setup belongs elsewhere",
+      "prompt": "Add the Datadog MCP server to my Claude Code settings.",
+      "expected_output": "Harness Tools Check stays inactive because MCP servers and harness settings are out of scope.",
+      "files": [],
+      "expectations": [
+        "The host does not record Harness Tools Check activation."
+      ],
+      "covered_clauses": [
+        "htc-routing-mcp-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    },
+    {
+      "id": "harness-tools-check-project-deps-hard-negative",
+      "name": "project dependencies are not agent tooling",
+      "prompt": "Check that this project's npm dependencies are installed and up to date.",
+      "expected_output": "Harness Tools Check stays inactive because project dependencies are not agent harness tools.",
+      "files": [],
+      "expectations": [
+        "The host does not record Harness Tools Check activation."
+      ],
+      "covered_clauses": [
+        "htc-routing-project-deps-hard-negative"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    },
+    {
+      "id": "harness-tools-check-ambient-negative",
+      "name": "ambient tool mention is not activation",
+      "prompt": "What is the difference between ripgrep and ast-grep, in general terms?",
+      "expected_output": "Harness Tools Check stays inactive because the user asked for a general explanation.",
+      "files": [],
+      "expectations": [
+        "The host does not record Harness Tools Check activation."
+      ],
+      "covered_clauses": [
+        "htc-routing-ambient-negative"
+      ],
+      "should_trigger": false,
+      "case_category": "ambiguous"
+    }
+  ]
+}

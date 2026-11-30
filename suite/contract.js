@@ -24,6 +24,7 @@ const EXACT_RELEASE_TARGET = deepFreeze({
     { name: 'code-review', classification: 'primary' },
     { name: 'dispatch-work', classification: 'primary' },
     { name: 'engineering-guidance', classification: 'primary' },
+    { name: 'harness-tools-check', classification: 'primary' },
     { name: 'implement', classification: 'primary' },
     { name: 'implementation-planning', classification: 'primary' },
     { name: 'incident-investigation', classification: 'primary' },
