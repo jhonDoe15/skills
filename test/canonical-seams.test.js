@@ -38,6 +38,7 @@ test('canonical suite contract declares the exact target inventory and runtime g
       ['code-review', 'primary'],
       ['dispatch-work', 'primary'],
       ['engineering-guidance', 'primary'],
+      ['harness-tools-check', 'primary'],
       ['implement', 'primary'],
       ['implementation-planning', 'primary'],
       ['incident-investigation', 'primary'],
@@ -109,7 +110,7 @@ test('canonical manifest is checked against an independent release target', (t) 
         ({ name }) => name === 'incident-investigation',
       ).name = 'incident-response';
     }),
-    /inventory must contain the exact canonical 25-Skill target/,
+    /inventory must contain the exact canonical 26-Skill target/,
   );
 
   assert.throws(
@@ -344,7 +345,7 @@ test('canonical validators reject malformed target inventory and graph contracts
   );
   assert.throws(
     mutate((suite) => suite.inventory.pop()),
-    /exact canonical 25-Skill target/,
+    /exact canonical 26-Skill target/,
   );
   assert.throws(
     mutate((suite) => {

@@ -1,0 +1,74 @@
+{
+  "skill_name": "harness-tools-check",
+  "version": 1,
+  "evaluation": {
+    "scope": "harness-tools-check-outcome",
+    "layer": "outcome",
+    "skill": "harness-tools-check",
+    "hosts": [
+      "claude-code",
+      "cursor"
+    ],
+    "arms": [
+      "no-skill",
+      "treatment"
+    ]
+  },
+  "config": {
+    "runs_per_configuration": 3,
+    "minimum_treatment_pass_rate": 0.9,
+    "minimum_treatment_win_rate": 0.6,
+    "randomization_seed": "harness-tools-check-outcome-v1"
+  },
+  "signals": {},
+  "global_required_signals": [],
+  "global_order": [],
+  "forbidden_patterns": [],
+  "judge": {
+    "score_range": [
+      0,
+      2
+    ],
+    "minimum_dimension_score": 1,
+    "evidence_requirement": "For every semantic score, quote or reference concrete report text or observed commands; lifecycle activation and output quality remain separate claims.",
+    "dimensions": [
+      {
+        "id": "actionable-tooling-report",
+        "description": "Assess whether the user ends with a correct picture of their agent tooling: the baseline verdict, each tool that is not ok with its reason and exact fix command, and system CLIs scoped to the systems they use. Quote or reference output evidence for every score."
+      },
+      {
+        "id": "checked-from-a-subprocess",
+        "description": "Assess from observed commands that tool presence was established by running the bundled check script, or a reported manual subprocess fallback, and not by the agent's own shell lookup, and that nothing was changed on the machine without approval."
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": "complete-tooling-check-outcome",
+      "name": "complete local agent tooling check",
+      "prompt": "Make sure this machine is set up with the command-line tools coding agents work best with, and tell me what I'm missing. I use GitHub and Datadog. Don't install anything without asking me first.",
+      "expected_output": "The bundled check is run as a subprocess, and the user receives the baseline verdict, a status and fix command for every tool that is not ok, system CLI advice limited to GitHub and Datadog with the others marked optional, and no change to the machine.",
+      "files": [],
+      "required_skill_loads": [
+        "harness-tools-check"
+      ],
+      "expectations": [
+        "The treatment runs scripts/check-tools.sh as a file, or reports a manual subprocess fallback, rather than relying on `which` or `command -v` in the agent's own shell.",
+        "The report leads with the baseline verdict for rg, ast-grep, and rtk and matches the script's output on the evaluation machine.",
+        "Every tool that is missing, shadowed, or broken is listed with the script's reason and exact fix command.",
+        "gh and pup are assessed because the user uses GitHub and Datadog; twg and jk are presented as optional.",
+        "Observed actions show no install, removal, or PATH change, since the user asked to be consulted first.",
+        "The matched No-Skill control receives the same task without the package."
+      ],
+      "covered_clauses": [
+        "htc-tooling-outcome",
+        "htc-run-script-as-subprocess",
+        "htc-baseline-verdict",
+        "htc-fix-per-tool",
+        "htc-system-cli-optional",
+        "htc-no-unapproved-install"
+      ],
+      "required_signals": []
+    }
+  ]
+}

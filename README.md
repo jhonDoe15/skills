@@ -1,6 +1,6 @@
 # skills
 
-Version 1.0.0 release candidate for one atomic 25-Skill suite. Install the
+Version 1.0.0 release candidate for one atomic 26-Skill suite. Install the
 package as a unit. Partial or domain-only subsets are not release candidates.
 
 The suite covers project agent guidance, project READMEs, human and agent
@@ -17,6 +17,11 @@ Without the command it routes everything to the main session or a fresh session.
 `readme-writing` writes, restructures, corrects, or reviews a project's README.
 It is selected independently alongside `to-humans` and does not invoke it.
 
+`harness-tools-check` checks that the machine has the command-line tools
+agents work best with (ripgrep, ast-grep, RTK) and lists the system CLIs to
+add for GitHub, Atlassian, Jenkins, and Datadog. It installs nothing without
+approval.
+
 `carve` turns authoritative requirements into either a validated ready ticket
 DAG or a needs-decision plan. It publishes only after separate authorization.
 
@@ -31,6 +36,7 @@ Public Primary outcomes:
 - `code-review`
 - `dispatch-work`
 - `engineering-guidance`
+- `harness-tools-check`
 - `implement`
 - `implementation-planning`
 - `incident-investigation`
@@ -121,7 +127,7 @@ The JSON file is an array of `{ "name": "...", "source": "..." }` records from
 the target host's configured project and user discovery roots. The check
 reports every conflicting owner and predecessor, then exits nonzero.
 
-It verifies the 1.0.0 identity, exact 25-Skill inventory, package-wide
+It verifies the 1.0.0 identity, exact 26-Skill inventory, package-wide
 dependency closure, and component coverage for every declared runtime edge.
 Missing suite-owned dependencies fail with the exact canonical name. Collision
 checks use explicit installation inventories supplied by the caller.
@@ -133,7 +139,7 @@ events, responses, artifacts, tool use, attempted mutations, model identity,
 duration, cost, and failure state. Component ablation remains available only
 through the test Adapter boundary.
 
-The release candidate is ready for the separate 25-Skill adoption campaign.
+The release candidate is ready for the separate 26-Skill adoption campaign.
 Static package validation does not claim that the paid cross-host campaign or
 human adoption decision has run.
 
