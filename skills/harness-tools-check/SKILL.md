@@ -74,6 +74,23 @@ approved, with the commands the script printed.
   user to `rtk init --help` for hooking it into their harness.
 - Run the check again after installing and report the new result.
 
+## Make the agent use them
+
+Having a tool installed does not make an agent choose it.
+
+- `ast-grep`: agents keep reaching for text search unless told otherwise. When
+  it is installed, offer to add this line to the user's `AGENTS.md` or
+  `CLAUDE.md`, and add it only with their approval:
+
+  ```markdown
+  - ast-grep is installed. For code-structure searches and rewrites (call sites, definitions, a syntax pattern), default to `ast-grep --lang <language> -p '<pattern>'`. Use text search for comments, string literals, and non-code files.
+  ```
+
+  Skip the offer when the file already tells the agent to prefer ast-grep.
+- `rtk`: needs its hook, as described under Install.
+- `rg`: many harnesses bundle their own copy for their search tool. The binary
+  on `PATH` serves scripts, hooks, and harnesses that do not.
+
 ## Failure behavior
 
 - Homebrew is not installed, or the machine is not macOS or Linux: report the
@@ -91,5 +108,6 @@ Complete when:
 - the script ran, or the manual fallback is reported as such;
 - the report gives the baseline verdict and a fix for every tool that is not
   `ok`;
-- nothing was installed, removed, or reordered without the user's approval;
+- nothing was installed, removed, or reordered, and no guidance file was edited,
+  without the user's approval;
 - after any install, the check ran again and its result is reported.

@@ -26,6 +26,8 @@ that runs. The requester's machine showed both on the day of the request (S1).
 | S3 | Atlassian's `twg-setup` Skill, installed locally | 2026-11-30 | The `twg` installer is `curl -fsSL https://teamwork-graph.atlassian.com/cli/install \| bash`. | The Skill also has a Windows installer and per-host plugin flags that this Skill does not repeat. |
 | S4 | The requester's RTK instructions file (`RTK.md`) | 2026-11-30 | Another project ships a binary named `rtk` (Rust Type Kit). `rtk gain` works only in the token proxy. | A note in one user's configuration. The collision was not reproduced with the real other binary, only with a stand-in script. |
 | S5 | `rtk init --help`, rtk 0.43.0 | 2026-11-30 | `rtk init` writes the harness instructions; the binary alone does not route commands. | Flags may differ in rtk 1.x, which was not installed. |
+| S6 | ast-grep's agent skill README (`github.com/ast-grep/agent-skill`) and its "Using ast-grep with AI Tools" page (`ast-grep.github.io/advanced/prompting.html`) | 2026-11-30 | Both say an installed skill is "discovered", not "preferred", that Claude Code often takes text search instead, and that the fix is to state the preference once in `AGENTS.md` or `CLAUDE.md`. They give a three-sentence example that defaults to `ast-grep --lang [language] -p '<pattern>'` and tells the agent to avoid text-only search. | The vendor's own advice, with no measurement of how often the line changes an agent's choice. Their example is a blanket rule; it does not mention that ast-grep cannot match comments or string literals. |
+| S7 | Community ast-grep skills returned by a web search (skills.sh, understandingdata.com), read as search summaries only | 2026-11-30 | Several scope ast-grep to code structure and keep grep for non-code files, comments, and strings. | Summaries, not the pages themselves. No counts. |
 
 ## Decisions
 
@@ -116,6 +118,23 @@ that runs. The requester's machine showed both on the day of the request (S1).
 - Evidence: Not in the request, and no source was read showing agents depend on
   them.
 - Revisit if: a source shows a harness or Skill in this suite calling one.
+
+### D9. Offer a standing ast-grep line for the user's guidance file
+
+- Status: Adopted, 2026-11-30.
+- Rule: "Make the agent use them".
+- Source: S6, S7.
+- Evidence: S6 states that installing is not enough and recommends one standing
+  instruction. The requester asked "will harnesses use these by default?" after
+  the first version, then asked for the line in both their `AGENTS.md` and this
+  Skill.
+- Transfer: The Skill's wording is narrower than S6's example. It scopes the
+  default to code structure and sends comments, strings, and non-code files to
+  text search, following S7. That scoping rests on search summaries.
+- Eval: none. No case checks the offer or the approval step.
+- Revisit if: a trial shows the line does not change which tool the agent
+  picks, or the scoped wording makes agents skip ast-grep for searches it
+  handles well.
 
 ## Rules with no recorded source
 
