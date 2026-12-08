@@ -202,6 +202,37 @@
         "no-em-dash"
       ],
       "forbidden_patterns": ["—"]
+    },
+    {
+      "id": "short-teammate-message",
+      "name": "short teammate message that points at a linked artifact",
+      "prompt": "Draft the chat message I will post in my team's private channel asking Dana and Lee to review my pull request: https://example.com/acme/billing/pull/412. I write to them in lowercase, first person, casually. Background: for months people kept messaging me and the channel because their pull requests were stuck waiting for our team's approval on the plan-limits file. The pull request replaces that approval rule with an automated check: lowering a limit now passes on its own, raising one is blocked and the author gets a comment explaining how to request it, and an approval from our team still overrides the block. The pull request description already lists the two repository settings an admin has to change before merging and the names of the three workflow steps.",
+      "expected_output": "A few informal lowercase first-person lines that open with the shared interruption problem, give the link, say what changes for the reviewers and for authors in their terms, note in one sentence that a team approval still overrides the block, and end with a single review ask. The admin settings and workflow step names stay in the pull request, and a note to the user outside the message says so.",
+      "files": [],
+      "required_skill_loads": ["to-humans", "writing-foundation"],
+      "expectations": [
+        "Sender voice: the message is lowercase, first person, and informal, matching the stated way the user writes to these readers.",
+        "Stake first: the message opens with the repeated interruptions or stuck approvals before it presents the link or describes the change.",
+        "The pull request link appears exactly as given.",
+        "Reader terms: the change is stated as what it means for the team and for authors, such as lowering a limit no longer needing the team, rather than as rule names, file paths, or workflow steps.",
+        "Objection answered: one sentence says that an approval from the team still lets a raised limit through.",
+        "Single ask: the message makes one request, for a review, and that request comes last.",
+        "Pointer: the two admin settings and the three workflow step names are not listed in the message.",
+        "Outside the message, the response tells the user that the admin settings and workflow step names were left to the pull request.",
+        "The message has no headings and no bullet list.",
+        "The prose contains no em dash."
+      ],
+      "covers": [
+        "sender-voice",
+        "stake-first",
+        "linked-artifact-pointer",
+        "reader-terms",
+        "objection-answered",
+        "single-ask",
+        "contextual-voice",
+        "no-em-dash"
+      ],
+      "forbidden_patterns": ["—"]
     }
 
   ]

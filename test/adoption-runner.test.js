@@ -320,21 +320,21 @@ test('plan validates HEAD, computes a ceiling, and creates no spend clients', (t
   assert.equal(prepared.plan.manifests.length, 328);
   assert.deepEqual(prepared.plan.execution_estimate, {
     initial_calls: {
-      host_executions: 5628,
-      judge_calls: 1684,
-      total: 7312,
+      host_executions: 5672,
+      judge_calls: 1696,
+      total: 7368,
     },
     maximum_calls: {
-      host_executions: 7820,
-      judge_calls: 2780,
-      total: 10600,
+      host_executions: 7880,
+      judge_calls: 2800,
+      total: 10680,
     },
     maximum_attempts: {
-      host_executions: 15640,
-      judge_calls: 5560,
-      total: 21200,
+      host_executions: 15760,
+      judge_calls: 5600,
+      total: 21360,
     },
-    maximum_configured_cost_ceiling_usd: 21200,
+    maximum_configured_cost_ceiling_usd: 21360,
   });
   assert.deepEqual(
     fs.readdirSync(artifacts).sort(),
