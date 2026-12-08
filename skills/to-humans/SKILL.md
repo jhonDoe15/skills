@@ -1,6 +1,6 @@
 ---
 name: to-humans
-description: Audience outcome for ordinary replies, progress updates, and requested prose whose primary reader is a person, including chat messages, direct messages, announcements, review requests, and pull-request or ticket descriptions drafted or sent for the user. Select it independently for human-facing expression, including alongside one substantive Primary outcome. Excludes agent-facing artifacts, fresh-context handoffs, Agent Skill packages, and non-prose work products.
+description: Use when writing anything a person will read, such as an ordinary reply, a progress update, or requested prose. This includes a chat message, direct message, announcement, review request, or pull-request or ticket description drafted or sent for the user, even in the middle of coding work. Select it as the Audience outcome alongside whichever Primary outcome owns the substance. Excludes agent-facing artifacts, fresh-context handoffs, Agent Skill packages, or non-prose work products.
 ---
 
 # To Humans

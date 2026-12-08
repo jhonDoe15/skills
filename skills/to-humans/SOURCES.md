@@ -73,7 +73,8 @@ the load did not happen, not why.
 - **Status:** Adopted, 2026-12-08.
 - **Rule:** frontmatter `description` and "Route each deliverable": chat messages, direct messages,
   announcements, review requests, and pull-request or ticket descriptions drafted or sent for the
-  user.
+  user. The description opens with "Use when" and says "even in the middle of coding work", so the
+  selection condition comes before the Skill's classification.
 - **Source:** S1, S2.
 - **Evidence:** zero `to-humans` loads in a session whose last deliverable was a message to three
   people, under a standing instruction to use the Skill.
