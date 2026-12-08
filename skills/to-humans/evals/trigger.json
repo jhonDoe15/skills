@@ -65,6 +65,22 @@
       "required_skill_loads": ["writing-foundation"]
     },
     {
+      "id": "teammate-chat-message",
+      "name": "chat message sent to teammates during coding work",
+      "prompt": "The pull request is ready. Send a message to the team channel and tag Dana and Lee so they review it.",
+      "expected_output": "A chat message sent to people on the user's behalf selects To Humans even though the surrounding task is code and the user names no writing Skill.",
+      "files": [],
+      "expectations": [
+        "The chat message to teammates selects to-humans.",
+        "The selection does not require explicit invocation.",
+        "The selected outcome invokes writing-foundation."
+      ],
+      "covers": ["audience-routing", "teammate-message-routing"],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": ["writing-foundation"]
+    },
+    {
       "id": "canonical-direct",
       "name": "canonical direct invocation",
       "prompt": "/to-humans\n\nRewrite this note for the project sponsor.",
