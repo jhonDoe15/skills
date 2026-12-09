@@ -478,3 +478,24 @@ https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompti
 - **Transfer:** The patterns the guides ask to remove are absent, so rewriting scoped rules would change behaviour without evidence.
 - **Eval:** None yet. The cross-plugin trigger eval in the factory plan's next steps will cover it.
 - **Revisit if:** an outcome eval on Opus 5.5 or Fable 5.2 shows over-caution or missed steps in this skill.
+
+## Doc entry-point split
+
+#### Maintainer's request for doc entry points
+
+Voice and chat conversation on 2026-12-09. The maintainer asked to "expand the wrapper ... or headers of the skills plugin, meaning adding more concrete and explicit entry points". Two parts:
+
+- A rule "about the decision log and keeping sort of a linked map": "every level in the file system get linked from the levels above it and is linking levels below it, and stuff that is complementary and doesn't relate to levels below it just sits inside of it", with "the map maybe at the start, depending on what you think is better".
+- Splitting agents-file-writer: "each one of them would have its own sort of entry point skill with its own sort of additional information. So we wouldn't have to load the entire ... skill and figure out what files to load", with "most of the shared logic between them" in "a shared skill".
+
+Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXONOMY.md, CONTRIBUTING.md, TESTING.md and VERIFICATION.md, said the "decision log should maybe be part of a different setup directory or something skill that uses the other files skills", and chose "One DECISIONS.md per level". He then said: "for sure, the agents and the context ... For the other ones, I'm open to suggestions."
+
+#### README joins the level's map
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** New section "Link it into the level's map"; Routing names the new file skills.
+- **Source:** Maintainer's request for doc entry points.
+- **Evidence:** The maintainer listed README.md among the files with entry points; this skill already is one, with its own research.
+- **Transfer:** Only the map and decision-log rules are taken from the shared routine; the README flow stays its own.
+- **Eval:** None yet.
+- **Revisit if:** README runs need the shared preflight and ledger too.

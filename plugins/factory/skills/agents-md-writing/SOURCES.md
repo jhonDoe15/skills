@@ -74,3 +74,48 @@ https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompti
 - **Transfer:** The patterns the guides ask to remove are absent, so rewriting scoped rules would change behaviour without evidence.
 - **Eval:** None yet. The cross-plugin trigger eval in the factory plan's next steps will cover it.
 - **Revisit if:** an outcome eval on Opus 5.5 or Fable 5.2 shows over-caution or missed steps in this skill.
+
+## Doc entry-point split
+
+#### Maintainer's request for doc entry points
+
+Voice and chat conversation on 2026-12-09. The maintainer asked to "expand the wrapper ... or headers of the skills plugin, meaning adding more concrete and explicit entry points". Two parts:
+
+- A rule "about the decision log and keeping sort of a linked map": "every level in the file system get linked from the levels above it and is linking levels below it, and stuff that is complementary and doesn't relate to levels below it just sits inside of it", with "the map maybe at the start, depending on what you think is better".
+- Splitting agents-file-writer: "each one of them would have its own sort of entry point skill with its own sort of additional information. So we wouldn't have to load the entire ... skill and figure out what files to load", with "most of the shared logic between them" in "a shared skill".
+
+Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXONOMY.md, CONTRIBUTING.md, TESTING.md and VERIFICATION.md, said the "decision log should maybe be part of a different setup directory or something skill that uses the other files skills", and chose "One DECISIONS.md per level". He then said: "for sure, the agents and the context ... For the other ones, I'm open to suggestions."
+
+#### The agents-file-writer skill before the split
+
+`plugins/factory/skills/agents-file-writer/SKILL.md` at commit `913ba6e`: 330 lines. Read in full on 2026-12-09. Roughly two thirds is independent of the file type (the Discover-to-Present flow, preflight, collision handling, the keep/move/delete ledger, pointer rules, verification); the rest is specific to agent instruction files (scope selection, harness load chains, harness migration, tone and authorization).
+
+#### Renamed from agents-file-writer and reduced to what is specific to AGENTS.md
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** The whole SKILL.md: scope selection, load chains, what goes in at each level, harness migration, the guidance graph. It loads `project-doc-writing` for the shared flow.
+- **Source:** Maintainer's request for doc entry points; The agents-file-writer skill before the split.
+- **Evidence:** 330 lines became 141 here plus the shared routine. The four reference files moved with it unchanged apart from two cross-references.
+- **Transfer:** Other files no longer pay for AGENTS-specific text.
+- **Eval:** None yet.
+- **Revisit if:** the two-file load costs more than it saves for AGENTS.md runs.
+
+#### Vocabulary, level description and test conventions move to their own files
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** What goes in at each level: local vocabulary goes in `GLOSSARY.md`, what the level is in `CONTEXT.md`, test conventions in `TESTING.md`.
+- **Source:** Maintainer's request for doc entry points.
+- **Evidence:** The old skill put local vocabulary, purpose and boundaries inside service agent files.
+- **Transfer:** Each now has a dedicated file linked from the map.
+- **Eval:** None yet.
+- **Revisit if:** small levels end up with several near-empty files.
+
+#### Harness pointer replacement states its reason
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** Migrate harness files safely, step 6: replace the old body only after approval, "because the old body is the only copy until the new files are proven complete"; replaces "Never overwrite first and reconstruct later."
+- **Source:** Prompting Claude Fable 5.2 (see the factory source register above).
+- **Evidence:** The guide: the model treats "never" as absolute; scope the rule and give its reason.
+- **Transfer:** Same rule.
+- **Eval:** None yet.
+- **Revisit if:** never.

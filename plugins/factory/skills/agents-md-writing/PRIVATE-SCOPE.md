@@ -26,7 +26,7 @@ support, then ask the user only about broad policy choices the evidence cannot s
 complete when every proposed cross-project rule has either observed evidence or an explicit user
 preference.
 
-Run the failure-audit branch selected by the main skill and inspect the user's own histories. Do not
+Run the failure-audit branch that `agents-md-writing` selects and inspect the user's own histories. Do not
 copy another developer's file. A private file has broad blast radius, so every rule needs evidence
 or an explicit preference from the user.
 

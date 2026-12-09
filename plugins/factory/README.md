@@ -22,11 +22,27 @@ The plugin is separate from the 25-Skill `skills` package in this repository. In
 | Checking it works | A merged change | create-verification-skill, maintain-verification-skill | A verification skill that drives the app as a user does | |
 | Learning | A finished run, or a mistake seen twice | correct, reflect, maintaining-agent-guidance | New checks, skill edits and guidance updates | Approves skill edits |
 
-Throughout: to-humans, agent-writing and writing-foundation for writing, take-it-offline for handoffs, readme-writing and agents-file-writer for project docs, and incident-investigation for production problems.
+Throughout: to-humans, agent-writing and writing-foundation for writing, take-it-offline for handoffs, and incident-investigation for production problems.
+
+## Project docs
+
+Every directory level that stands as a unit (the repository root, a service, a package) can carry its own docs. Two rules tie them together:
+
+- **The linked map.** Each level's `AGENTS.md` opens with a map: one `Read <path> when <trigger>` line per doc at that level and per level below it. A fact lives at the lowest level that covers everything it applies to.
+- **The decision log.** Each level has at most one `DECISIONS.md`, which records why things there are the way they are, including ideas that were rejected.
+
+| Skill | Writes |
+| --- | --- |
+| directory-setup | A whole level: decides which docs it needs, calls the skills below, writes the map, links it from the level above, starts `DECISIONS.md`. Also writes `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md` and `VERIFICATION.md` from short cards. |
+| agents-md-writing | `AGENTS.md` and `CLAUDE.md` pointers: rules for agents, and the map |
+| context-md-writing | `CONTEXT.md`: what the level is and how it fits together |
+| glossary-md-writing | `GLOSSARY.md`: the level's terms |
+| readme-writing | `README.md`: for people evaluating, installing or using the level |
+| project-doc-writing | Nothing on its own. The shared routine the skills above load: evidence, the keep/move/delete ledger, preflight, the two rules and verification. |
 
 ## Where the skills come from
 
-Twenty skills are copies of this repository's own `skills/`. Eighteen are adapted from pstack, cursor-team-kit, the pstack-claude fork and Matt Pocock's skills; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists them with revisions and licences. Every skill has a `SOURCES.md` that records what changed from its upstream and why.
+Twenty skills started as copies of this repository's own `skills/`; one of them, agents-file-writer, is now split into the project-doc skills above. Eighteen are adapted from pstack, cursor-team-kit, the pstack-claude fork and Matt Pocock's skills; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists them with revisions and licences. Every skill has a `SOURCES.md` that records what changed from its upstream and why.
 
 The copies differ from their upstreams in four ways:
 
@@ -39,5 +55,6 @@ The copies differ from their upstreams in four ways:
 
 - **Trigger evals.** The canonical skills' evals were not copied. The plugin needs one trigger eval across all its skills, with near-miss requests for the pairs most likely to compete: how and incident-investigation, how and why, the three review skills, grill-with-docs and to-spec, the three learning skills, and to-humans and agent-writing.
 - **Hidden helpers.** Check that the model does not pick a skill marked `user-invocable: false` for unrelated requests in Claude Code.
-- **Glossary file name.** domain-modeling writes `GLOSSARY.md`; this repository's AGENTS.md points agents at `CONTEXT.md`.
+- **File definitions.** What `CONTEXT.md`, `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md` and `VERIFICATION.md` hold is a first draft with no recorded source. The root AGENTS.md of this repository still describes `CONTEXT.md` and `docs/adr/` the old way.
+- **The map in practice.** The map sits at the top of each level's `AGENTS.md`. It has not been tried on a real monorepo yet.
 - **Nitpicker.** Implement and Take Ticket do not run Nitpicker or load its language skills yet.
