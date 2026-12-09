@@ -29,6 +29,18 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 
 The "Skill sources and decisions" section of the root `AGENTS.md`, read 2026-12-09. Shows the fields the maintainer already uses for decisions: Status with a date, Rule, Source, Evidence, Transfer, Eval, Revisit if; rejected entries are kept, not deleted.
 
+### The Nitpicker trial
+
+`directory-setup` run by hand on https://github.com/jhonDoe15/nitpicker at `b1e1e53d0a`, 2026-12-09 and 2026-12-10; results on its `docs-map-trial` branch. First run, under the lowest-level rule: 19 new files, 17 of them `AGENTS.md`, 16 map-only. Stops applying: one repository, with docs organised by topic in `docs/`; no fresh agent followed the maps.
+
+### The maintainer's review of the Nitpicker trial
+
+Chat on 2026-12-10, after the first trial: "if we have even at root something that is up to a certain length, and the alternatively you would split it mostly to other markdown files that are deeper down the chain, but it's relevant to the directory of the root ... based on the length and the scope of the relative root, we would put it directly there instead of putting it at the lowest possible location."
+
+### Claude Code memory docs
+
+https://code.claude.com/docs/en/memory, read 2026-12-09. Shows: Claude Code reads `AGENTS.md` when no `CLAUDE.md` is present, loads a subdirectory's `AGENTS.md` when it reads a file there, and advises "target under 200 lines per CLAUDE.md file".
+
 ## Decisions
 
 ### One shared routine, loaded by name by each file skill
@@ -71,15 +83,65 @@ The "Skill sources and decisions" section of the root `AGENTS.md`, read 2026-12-
 - **Eval:** None yet.
 - **Revisit if:** the trial with the map inside AGENTS.md goes badly.
 
+### Each file type is a tree: general above, specific below, linked
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level, rules 1 and 5: an upper file holds what is general; a lower file of the same type holds only what is specific to its level; the upper file links to the lower ones.
+- **Source:** The maintainer's review of the Nitpicker trial.
+- **Evidence:** The maintainer: "we would have different file types of trees with also their own content. And in the bigger monorepo, they would be sort of linked in a way that makes it easier to figure out what's specific to the project and what's more general to the bigger folder."
+- **Transfer:** Matters most in a monorepo. Nitpicker is one package, so its trial has a single level.
+- **Eval:** None yet; no monorepo trial has run.
+- **Revisit if:** a monorepo trial shows the same-type links are not followed.
+
+### When to split is a judgment, not a line count
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level, rule 3: no hard length and no minimum; around 30 lines for a section and around 200 for `AGENTS.md` are a rough feel for when to look again.
+- **Source:** The maintainer's review of the Nitpicker trial; Claude Code memory docs.
+- **Evidence:** The maintainer: "I wouldn't say it's a hard line ... It's a more of a feel that we can sort of gauge together and figure out."
+- **Transfer:** The figures stay as orientation only; the 30 has no recorded source.
+- **Eval:** None yet.
+- **Revisit if:** runs split or keep content in ways the maintainer disagrees with; record each such case here to sharpen the feel.
+
+### Short content stays inline; a separate file is earned by length and scope
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level, rule 2: content relevant to a level stays in that level's file while short; docs read on demand are not split for length alone. The first wording had fixed thresholds; see the entry above.
+- **Source:** The maintainer's review of the Nitpicker trial; The Nitpicker trial; Claude Code memory docs.
+- **Evidence:** The maintainer: "based on the length and the scope of the relative root, we would put it directly there instead of putting it at the lowest possible location". The memory docs: "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence."
+- **Transfer:** The 200-line figure is Claude Code's for instruction files. The 30-line figure for one section has no recorded source; it is a first guess.
+- **Eval:** None yet.
+- **Revisit if:** files near the thresholds read badly, or agents miss inline content that a separate file would have surfaced.
+
+### No file that only points to one other file; maps link straight down
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level, rule 5 and the paragraphs after the examples: a map line can point to a doc several directories down; a lower level gets its own `AGENTS.md` only when it has rules of its own or enough docs to crowd the parent's map.
+- **Source:** The Nitpicker trial.
+- **Evidence:** The first rule produced 17 `AGENTS.md` files on Nitpicker, 16 of them map-only, to reach 8 READMEs and 6 skill files; two READMEs under `languages/typescript/preset/` needed five. Under this rule the same docs are reached from one root file.
+- **Transfer:** Applies to repositories whose docs are few per directory.
+- **Eval:** None yet.
+- **Revisit if:** a root map grows past what one screen of grouped lines can hold.
+
+### Map lines are grouped under short labels
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level: when a map passes about ten lines, group the lines by when they are needed.
+- **Source:** The Nitpicker trial.
+- **Evidence:** Nitpicker keeps about 20 docs in `docs/`, so its root map has about 30 lines; a flat list of that length was hard to scan.
+- **Transfer:** Applies to topic-organised doc folders.
+- **Eval:** None yet.
+- **Revisit if:** groups hide lines agents need.
+
 ### Facts live at the lowest level that covers them
 
-- **Status:** Adopted 2026-12-09.
-- **Rule:** Place information by level, rules 1 and 3.
-- **Source:** Maintainer's request for doc entry points.
-- **Evidence:** "stuff that is complementary and doesn't relate to levels below it just sits inside of it".
-- **Transfer:** Applies to every doc type, including glossary terms and decisions.
-- **Eval:** None yet.
-- **Revisit if:** the same fact has to be repeated at sibling levels often.
+- **Status:** Rejected 2026-12-10 (adopted 2026-12-09).
+- **Rule:** Was: a fact lives at the lowest level whose whole subtree it applies to, and every level with docs has its own `AGENTS.md` map.
+- **Source:** Maintainer's request for doc entry points; The Nitpicker trial; The maintainer's review of the Nitpicker trial.
+- **Evidence:** See the two entries above: 16 map-only files on Nitpicker, and the maintainer's preference to keep short content at the relative root.
+- **Transfer:** Replaced by the length-and-scope rule.
+- **Eval:** None.
+- **Revisit if:** inline content at upper levels grows unmanageable.
 
 ### Up to one DECISIONS.md per level, in the repository's own decision-record style
 

@@ -28,7 +28,7 @@ Throughout: to-humans, agent-writing and writing-foundation for writing, take-it
 
 Every directory level that stands as a unit (the repository root, a service, a package) can carry its own docs. Two rules tie them together:
 
-- **The linked map.** Each level's `AGENTS.md` opens with a map: one `Read <path> when <trigger>` line per doc at that level and per level below it. A fact lives at the lowest level that covers everything it applies to.
+- **The linked map.** A level's `AGENTS.md` opens with a map: one `Read <path> when <trigger>` line for each separate doc at or below that level. Each file type forms its own tree across levels: an upper file holds what is general to the bigger folder, and a lower file of the same type holds only what is specific to its project, linked from the upper one. Short content stays inline in the level's own file; when to split is a judgment, not a line count. No file exists just to point at one other file.
 - **The decision log.** Each level has up to one `DECISIONS.md`, and none when nothing there needs recording. It records why things there are the way they are, including ideas that were rejected.
 
 | Skill | Writes |
@@ -56,5 +56,5 @@ The copies differ from their upstreams in four ways:
 - **Trigger evals.** The canonical skills' evals were not copied. The plugin needs one trigger eval across all its skills, with near-miss requests for the pairs most likely to compete: how and incident-investigation, how and why, the three review skills, grill-with-docs and to-spec, the three learning skills, and to-humans and agent-writing.
 - **Hidden helpers.** Check that the model does not pick a skill marked `user-invocable: false` for unrelated requests in Claude Code.
 - **File definitions.** What `CONTEXT.md`, `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md` and `VERIFICATION.md` hold is a first draft with no recorded source. The root AGENTS.md of this repository still describes `CONTEXT.md` and `docs/adr/` the old way.
-- **The map in practice.** The map sits at the top of each level's `AGENTS.md`. It has not been tried on a real monorepo yet.
+- **The map in practice.** Tried twice on Nitpicker. The first rule, lowest level for everything and an `AGENTS.md` at every level, produced 16 map-only files; the length-and-scope rule above replaced it. No fresh agent has been tested following a map yet, and it has not been tried on a monorepo with several projects, where the general-above, specific-below trees matter most.
 - **Nitpicker.** Implement and Take Ticket do not run Nitpicker or load its language skills yet.

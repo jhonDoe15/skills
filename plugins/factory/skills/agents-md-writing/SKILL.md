@@ -71,8 +71,10 @@ Service and component files stay focused:
 - exact commands when normal discovery leads to mistakes
 - the map to this level's other docs and to the levels below
 
-Local vocabulary goes in `GLOSSARY.md`, what the level is goes in `CONTEXT.md`, and test
-conventions go in `TESTING.md`. `AGENTS.md` links to them from its map instead of holding them.
+Short notes on local vocabulary, what the level is, or how tests run can sit in `AGENTS.md` as
+sections. Once one is long enough to earn its own file under the placement rules in
+`project-doc-writing`, it moves to `GLOSSARY.md`, `CONTEXT.md` or `TESTING.md`, and the map links
+to it.
 
 Split references by real invocation branches, such as architecture, dependencies, deployment or
 private-network access. Keep a concept's definition, constraints and caveats together, and avoid

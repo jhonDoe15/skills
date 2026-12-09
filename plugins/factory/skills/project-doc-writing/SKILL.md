@@ -12,8 +12,8 @@ belongs, how to write without losing anything, and how to check the result.
 
 Two rules hold for every doc:
 
-- **The linked map.** Every directory level that has docs is linked from the level above it and
-  links to the levels below it. See [Place information by level](#place-information-by-level).
+- **The linked map.** Each file type forms a tree across directory levels, general above and
+  specific below, and every doc is reachable from a map at or above its level. See [Place information by level](#place-information-by-level).
 - **The decision log.** A decision that a later reader would question is recorded in that level's
   `DECISIONS.md`. See [Keep the decision log](#keep-the-decision-log).
 
@@ -40,7 +40,7 @@ when it does not. The loading skill may refine this for its file type.
 
 ## Run the flow
 
-1. **Discover.** Read the existing file, the level's map, its parent's and children's maps, and
+1. **Discover.** Read the existing file, the level's map, the nearest maps above and below it, and
    the authoritative sources for the subject: configuration, source, history, and the user's own
    words. This phase is complete when the authorities, the current files and the evidence gaps are
    named.
@@ -48,7 +48,7 @@ when it does not. The loading skill may refine this for its file type.
    policy choices that belong to the user or maintainer. This phase is complete when no remaining
    question can be answered from available evidence.
 3. **Analyze.** Build the Keep/Move/Delete ledger and a manifest naming every file to add, modify,
-   move or delete, including map lines in the parent level and new decision-log entries. For a
+   move or delete, including map lines in the nearest map above and new decision-log entries. For a
    fresh file, record that there is nothing to migrate. This phase is complete when every source
    item has a destination or a verified deletion reason and every planned write is in scope.
 4. **Preflight.** Resolve the worktree and repository boundary. Capture repository-wide status
@@ -62,7 +62,7 @@ when it does not. The loading skill may refine this for its file type.
    files do not block the run. This phase is complete when every planned path has a recoverability
    and ownership disposition.
 5. **Authorize exceptions.** The request authorizes ordinary in-scope writes to clean tracked paths
-   or previously nonexistent paths, including one map line in the parent level. Ask one
+   or previously nonexistent paths, including one line in the nearest map above. Ask one
    consolidated question before moving or deleting files, replacing a file's body with a pointer,
    writing through or replacing a symlink, making a destructive change without Git recovery, or
    expanding scope. This phase is complete when every exception is removed from the manifest or
@@ -128,35 +128,71 @@ user approved dropping it. Completeness matters more than a line target.
 
 ## Place information by level
 
-A level is a directory that has its own docs: the repository root, a service, a package, a
-component. Three rules decide where a fact lives.
+A level is a directory that stands as a unit: the repository root, a project or service in a
+monorepo, a package, a component. Each file type forms its own tree across the levels: the root
+`AGENTS.md` and each project's `AGENTS.md`, the root `GLOSSARY.md` and each project's
+`GLOSSARY.md`, and so on. A reader can then tell from where something is written whether it is
+general to the bigger folder or specific to one project.
 
-1. **Lowest level that covers it.** A fact lives at the lowest level whose whole subtree it applies
-   to. A rule for one service lives in that service, not at the root. A rule for every service
-   lives at the root, once.
-2. **Each level maps the levels below it.** The level's `AGENTS.md` opens with a map: one line per
-   child level that has docs, and one line per doc at this level. Each line is a pointer with its
-   trigger, in the form `Read <path> when <trigger>`. A child's line says what lives there in a
-   few words and does not restate the child's content.
-3. **What is only about this level stays in this level.** Content that is about this level and
-   belongs to no child sits in this level's own files, after the map.
+1. **General above, specific below.** A file at an upper level holds what is true for everything
+   under it. A file of the same type at a lower level holds only what is specific to that level:
+   what it adds, and where it differs. It does not repeat the upper file.
+2. **Keep it where it is read, while it is short.** Content that is relevant to a level stays in
+   that level's own file, even when it is about one part below. Short content read in place costs
+   nothing; the same content in a separate file further down costs a pointer, a hop, and a file to
+   keep in sync. So a lower level gets its own file of a type when it has enough of its own to
+   say, not because the type exists above.
+3. **Splitting is a judgment, not a limit.** There is no hard length at which content must move
+   and no minimum a file must reach. Ask whether a reader of this level would skim past the
+   section because it is not about them, and whether the people it is about would look for it
+   further down. As a rough feel: a section of `AGENTS.md` that runs past a screen, around 30
+   lines, is worth a second look, and so is an `AGENTS.md` approaching 200 lines, because it loads
+   for every reader of the level. When something moves, move the content with the narrowest scope
+   first. A doc that is read on demand, such as a README or an internals page, is not split for
+   length alone.
+4. **State each fact once.** When content moves out or down, the upper file keeps a link to it
+   and nothing else about it.
+5. **Link the trees.** Two kinds of link make the docs reachable:
+   - **The map**, at the top of a level's `AGENTS.md`: one line for each separate doc at this
+     level and each doc below it that this level's readers need. Each line is a pointer with its
+     trigger, in the form `Read <path> when <trigger>`. A line can point straight to a doc several
+     directories down; the directories in between need no files of their own.
+   - **Same-type links**, at the top of an upper file that has more specific files below it: one
+     line per lower file of the same type, saying which level it is for.
 
 ```md
 ## Map
 
-- Read `CONTEXT.md` when you need what this service is and how its parts fit.
-- Read `TESTING.md` before adding or changing tests here.
+Before any change:
+
+- Read `CONTRIBUTING.md` before making any change here.
 - Read `DECISIONS.md` before changing something that looks wrong on purpose.
-- Read `ingest/AGENTS.md` when working on the ingestion pipeline.
-- Read `api/AGENTS.md` when working on the public API.
+
+Projects:
+
+- Read `services/billing/AGENTS.md` when working on billing. It adds billing's own rules to these.
+- Read `services/ingest/README.md` when working on the ingestion pipeline.
+- Read `tools/bench/README.md` before changing the benchmark harness.
+```
+
+```md
+# Testing
+
+More specific: `services/billing/TESTING.md` adds billing's contract tests to what is below.
 ```
 
 The map goes at the top because an agent that lands at a level needs to know where to go before it
-needs the rules for staying. A level with no `AGENTS.md` yet gets one that holds only the map.
+needs the rules for staying. When a map is long enough to be hard to scan, group the lines under
+short labels by when they are needed, as above.
 
-When a doc is created, moved or deleted, update the map at its own level in the same run. When a
-level gets its first doc, add its line to the parent's map. A doc that no map reaches is an orphan:
-either link it or delete it.
+A lower level gets its own `AGENTS.md` when it has rules of its own, or enough docs that listing
+them above would crowd the upper map. A directory whose only doc is a README is linked directly
+from the nearest map above it. Do not create a file that holds nothing but a pointer to one other
+file.
+
+When a doc is created, moved or deleted, update the nearest map above it, and the same-type link
+in the upper file if there is one, in the same run. A doc that no link reaches is an orphan: either
+link it or delete it.
 
 A Markdown link is a pointer, not an import. Agents follow a pointer only when its trigger matches
 what they are doing, so front-load the trigger and use one trigger per line.
@@ -172,7 +208,9 @@ it looks wrong without its context, or it came out of a real trade-off. Record a
 someone is likely to propose it again. A doc-writing run records its own such decisions too, for
 example why a section was moved to another level.
 
-A decision lives at the lowest level that covers everything it affects, like any other fact.
+A decision is placed like any other content: in the log of the level whose readers need it. A
+level with only one or two short decisions can keep them in a section of its `AGENTS.md` until
+they earn a file.
 
 ## Verify the result
 
@@ -180,9 +218,12 @@ Before reporting completion:
 
 - Re-read the changed files in the order a reader reaches them, starting from the map above them.
 - Account for every moved or deleted fact against the ledger.
-- Walk the map: every doc at this level has a line, every child level with docs has a line, every
-  path resolves, and the parent's map reaches this level.
-- Check for the same fact stated at two levels, stale names, and contradictions with the levels
+- Walk the map: every separate doc at or below this level is reached by a line in this map or in
+  a map above it, and every path resolves.
+- Look again at placement: a section of `AGENTS.md` that most readers of the level would skim
+  past, a lower file that repeats its upper file, and any file that only points to one other
+  file.
+- Check for the same fact stated in two places, stale names, and contradictions with the levels
   above.
 - Run the checks the loading skill names for its file type.
 - Verify the index and unrelated working-tree state still match the baseline, and run

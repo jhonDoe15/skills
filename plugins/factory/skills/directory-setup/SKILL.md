@@ -19,12 +19,15 @@ exist above and below.
 
 ## 2. Decide which docs this level needs
 
-A doc is written only when the level has something true to put in it. An empty file with headings
-is worse than no file, because the map would send readers to nothing.
+A doc is written only when the level has something true to put in it, and it becomes its own file
+only when it is long enough to earn one. An empty file with headings is worse than no file, because
+the map would send readers to nothing. Short content goes in a section of the level's `AGENTS.md` instead, and a lower level's file
+holds only what is specific to it, following the placement rules in `project-doc-writing`. Those
+rules are a judgment, not a line count.
 
 | File | Write it when | Written by |
 | --- | --- | --- |
-| `AGENTS.md` | Always: it holds the map, plus any rules for agents at this level | `agents-md-writing` |
+| `AGENTS.md` | The level has rules for agents, short content to hold inline, or separate docs to map | `agents-md-writing` |
 | `CONTEXT.md` | The level's purpose, boundaries or structure are not obvious from its code | `context-md-writing` |
 | `GLOSSARY.md` | The level uses terms that an outsider would misread | `glossary-md-writing` |
 | `README.md` | People evaluate, install or use this level directly | `readme-writing` |
@@ -34,9 +37,9 @@ is worse than no file, because the map would send readers to nothing.
 | `VERIFICATION.md` | Proving a change works here takes more than running the tests | this skill, [cards/verification.md](cards/verification.md) |
 | `DECISIONS.md` | A decision at this level would be questioned or undone without its reason | this skill, the format in `project-doc-writing` |
 
-Most levels need two or three of these. A leaf component often needs only `AGENTS.md` with a map
-line or two. When the parent already covers something for the whole subtree, the child does not
-repeat it.
+Most levels need two or three of these, and many need none: a directory whose only doc is a
+README is linked from the nearest map above it and gets nothing new. When a level above already
+covers something for the whole subtree, the level below does not repeat it.
 
 Present the chosen set and the reason for each file before writing. This is the run's one
 question when the user is there; when nobody is, proceed with the set and state it in the report.
@@ -53,9 +56,10 @@ come last.
 ## 4. Write the map and link it from above
 
 Write the level's map at the top of its `AGENTS.md`, in the form `project-doc-writing` gives: one
-line per doc at this level and one line per child level that has docs. Then add
-this level's line to the parent's map. If the parent has no `AGENTS.md`, create one that holds
-only its map.
+line per separate doc at this level and per doc below it that needs reaching, grouped under short
+labels when the list is long enough to be hard to scan. Lines can point straight to a doc several directories
+down. Then add one line for this level to the nearest map above it. Do not create an `AGENTS.md`
+that only points to one other file.
 
 ## 5. Start the decision log
 
@@ -70,7 +74,7 @@ On top of the shared checks:
 
 - Starting from the repository root's map, every doc this run wrote can be reached by following
   map lines down.
-- No fact is stated both here and at the parent.
+- No fact is stated both here and at a level above.
 - Every file listed in step 2 either exists with real content or was left out for a stated reason.
 
 Report the level, the docs written and left out with reasons, the map as written, and the parent

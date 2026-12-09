@@ -35,7 +35,7 @@ Write what a reader cannot cheaply get from the code, at this level only:
 | Why something is the way it is | `DECISIONS.md` |
 | How things are classified and named | `TAXONOMY.md` |
 | Install, usage and evaluation material | `README.md` |
-| Detail about one child level | That child's `CONTEXT.md` |
+| Long detail about one part below | That part's own `CONTEXT.md`, once it earns a file |
 
 ## Shape
 
@@ -54,8 +54,9 @@ Write what a reader cannot cheaply get from the code, at this level only:
 ```
 
 Leave out a section that has nothing true to say. A root `CONTEXT.md` describes the system and
-names each top-level part in a line; it leaves each part's inner workings to that part's own file.
-Aim for one screen. If it runs much longer, part of it probably belongs to a child level.
+names each top-level part in a line or a short paragraph.
+Aim for one screen. A short note about a part below belongs here; a long one moves to that part,
+under the placement rules in `project-doc-writing`.
 
 Use the terms from the level's `GLOSSARY.md`, and write for a person to read (`to-humans`).
 

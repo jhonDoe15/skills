@@ -14,7 +14,7 @@ own `GLOSSARY.md` and `DECISIONS.md`, linked from the map at the top of that lev
 
 ```
 /
-├── AGENTS.md            ← map: links the docs below and each child level
+├── AGENTS.md            ← map: links the docs at and below this level
 ├── GLOSSARY.md          ← terms used across the repository
 ├── DECISIONS.md         ← system-wide decisions
 └── src/
@@ -27,8 +27,9 @@ own `GLOSSARY.md` and `DECISIONS.md`, linked from the map at the top of that lev
         └── GLOSSARY.md
 ```
 
-A term or a decision lives at the lowest level that covers everything it applies to. Create files
-lazily: a `GLOSSARY.md` when the first term at that level is resolved, a `DECISIONS.md` when the
+Terms and decisions stay in the root files while those are short. A part gets its own
+`GLOSSARY.md` or `DECISIONS.md` when it has enough of them, used only there, to earn a file. Create
+files lazily: a `GLOSSARY.md` when the first term at that level is resolved, a `DECISIONS.md` when the
 first decision there is recorded. Add each new file to its level's map.
 
 ## During the session

@@ -23,9 +23,11 @@ details: the glossary says what a thing is, not how it is built.
 
 ## Where a term lives
 
-A term lives at the lowest level whose whole subtree uses it with that meaning. A term used across
-the repository goes in the root glossary, once. When a child level uses a parent's term with a
-narrower meaning, the child defines its own entry and says how it narrows the parent's.
+Terms stay in the glossary of the level where most of their readers are, usually the root, while
+that glossary is short. A part below gets its own glossary when it has many terms that only it
+uses, following the placement rules in `project-doc-writing`. Each term is defined once.
+When a part with its own glossary uses an upper-level term with a narrower meaning, it defines its
+own entry and says how it narrows the upper one.
 
 ## Finding the terms
 
