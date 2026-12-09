@@ -1,0 +1,18 @@
+{
+  "name": "factory",
+  "version": "0.1.0",
+  "description": "Software factory: model-invoked skills that take an idea through spec, tickets, implementation, review, shipping, verification and learning. A person approves publishing tickets, starting a run and merging.",
+  "skills": "./skills",
+  "keywords": [
+    "software-factory",
+    "planning",
+    "implementation",
+    "code-review",
+    "shipping",
+    "verification"
+  ],
+  "author": {
+    "name": "jhonDoe15"
+  },
+  "license": "MIT"
+}

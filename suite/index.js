@@ -331,8 +331,30 @@ function readSkillName(definitionPath) {
   return name;
 }
 
+// Plugins other than the canonical suite live under `plugins/<name>/` and are
+// declared in the marketplace. Their Skill definitions are theirs, not
+// copies of the canonical suite, so discovery leaves them alone. An
+// undeclared folder there is still rejected below.
+function declaredPluginRoots(repositoryRoot) {
+  const marketplacePath = path.join(
+    repositoryRoot,
+    '.claude-plugin',
+    'marketplace.json',
+  );
+  if (!fs.existsSync(marketplacePath)) return [];
+  const marketplace = JSON.parse(fs.readFileSync(marketplacePath, 'utf8'));
+  return (Array.isArray(marketplace.plugins) ? marketplace.plugins : [])
+    .map(({ source }) => source)
+    .filter((source) => typeof source === 'string'
+      && /^\.\/plugins\/[a-z0-9-]+$/.test(source))
+    .map((source) => `${path.normalize(source.slice(2))}${path.sep}`);
+}
+
 function discoverCanonicalPackage(repositoryRoot) {
   const suite = loadCanonicalSuite(repositoryRoot);
+  const pluginRoots = declaredPluginRoots(repositoryRoot);
+  const inDeclaredPlugin = (relative) => pluginRoots
+    .some((root) => relative.startsWith(root));
   const canonicalRoot = path.join(repositoryRoot, suite.skillsSourceRoot);
   const rootStatus = fs.lstatSync(canonicalRoot);
   if (!rootStatus.isDirectory() || rootStatus.isSymbolicLink()) {
@@ -340,10 +362,10 @@ function discoverCanonicalPackage(repositoryRoot) {
   }
 
   const canonicalPrefix = `${suite.skillsSourceRoot}${path.sep}`;
-  const { definitions, symlinks } = walkSkillDefinitions(
-    repositoryRoot,
-    repositoryRoot,
-  );
+  const walked = walkSkillDefinitions(repositoryRoot, repositoryRoot);
+  const definitions = walked.definitions
+    .filter((definition) => !inDeclaredPlugin(definition));
+  const { symlinks } = walked;
   const canonicalSkillSymlink = symlinks
     .find((symlink) => symlink.startsWith(canonicalPrefix));
   if (canonicalSkillSymlink) {

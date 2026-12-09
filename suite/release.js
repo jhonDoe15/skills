@@ -155,10 +155,17 @@ function validateReleaseMetadata(repositoryRoot, suite) {
   if (plugin.skills !== `./${suite.skillsSourceRoot}`) {
     throw new SuiteContractError('Claude plugin must expose the canonical Skill source');
   }
-  if (!Array.isArray(marketplace.plugins)
-    || marketplace.plugins.length !== 1
-    || marketplace.plugins[0].name !== suite.identity.name
-    || marketplace.plugins[0].source !== '.') {
+  // The canonical package comes first. Any further plugin is a separate
+  // package under plugins/<name>/ and never claims the canonical identity.
+  const [canonical, ...others] = Array.isArray(marketplace.plugins)
+    ? marketplace.plugins
+    : [];
+  if (!canonical
+    || canonical.name !== suite.identity.name
+    || canonical.source !== '.'
+    || others.some(({ name, source }) => name === suite.identity.name
+      || typeof source !== 'string'
+      || !/^\.\/plugins\/[a-z0-9-]+$/.test(source))) {
     throw new SuiteContractError('marketplace must expose one canonical package');
   }
 }

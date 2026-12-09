@@ -56,9 +56,17 @@ Private dependency Modules:
 - `ticket-scope`
 - `writing-foundation`
 
-`skills/` is the only package source. The repository contains no host-specific
-copies, generated variants, symlinked definitions, or compatibility aliases.
-`lean` was replaced by `to-humans` and is not shipped.
+`skills/` is the only source of this package. The repository contains no
+host-specific copies, generated variants, symlinked definitions, or
+compatibility aliases of it. `lean` was replaced by `to-humans` and is not
+shipped.
+
+## Factory plugin
+
+`plugins/factory/` is a second, separate Claude Code plugin: a software factory
+built from adapted copies of this suite's skills plus skills from pstack,
+cursor-team-kit and Matt Pocock. It is listed in the same marketplace and does
+not change this package. See [plugins/factory/README.md](plugins/factory/README.md).
 
 ## Install
 
