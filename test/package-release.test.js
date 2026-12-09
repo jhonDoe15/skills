@@ -171,8 +171,14 @@ test('root and Claude metadata expose one package identity', () => {
   assert.equal(plugin.skills, './skills');
   assert.deepEqual(
     marketplace.plugins.map(({ name, source }) => ({ name, source })),
-    [{ name: suite.identity.name, source: '.' }],
+    [
+      { name: suite.identity.name, source: '.' },
+      { name: 'factory', source: './plugins/factory' },
+    ],
   );
+  const factory = require('../plugins/factory/.claude-plugin/plugin.json');
+  assert.equal(factory.name, 'factory');
+  assert.equal(factory.skills, './skills');
 });
 
 test('generated evidence is ignored while reusable inputs stay versioned', () => {

@@ -201,6 +201,47 @@ test('package discovery reads only canonical Skill definitions', (t) => {
   );
 });
 
+test('package discovery ignores Skills of a plugin the marketplace declares', (t) => {
+  const fixtureRoot = createPackageFixture(
+    t,
+    ['agent-writing', 'writing-foundation'],
+  );
+  const pluginSkill = path.join(
+    fixtureRoot,
+    'plugins',
+    'factory',
+    'skills',
+    'agent-writing',
+    'SKILL.md',
+  );
+  fs.mkdirSync(path.dirname(pluginSkill), { recursive: true });
+  fs.copyFileSync(
+    path.join(fixtureRoot, 'skills', 'agent-writing', 'SKILL.md'),
+    pluginSkill,
+  );
+
+  assert.throws(
+    () => discoverCanonicalPackage(fixtureRoot),
+    /non-canonical Skill definition.*plugins\/factory\/skills\/agent-writing\/SKILL\.md/,
+  );
+
+  fs.mkdirSync(path.join(fixtureRoot, '.claude-plugin'), { recursive: true });
+  fs.writeFileSync(
+    path.join(fixtureRoot, '.claude-plugin', 'marketplace.json'),
+    JSON.stringify({
+      plugins: [
+        { name: 'skills', source: '.' },
+        { name: 'factory', source: './plugins/factory' },
+      ],
+    }),
+  );
+
+  assert.deepEqual(
+    discoverCanonicalPackage(fixtureRoot).skills.map(({ name }) => name),
+    ['agent-writing', 'writing-foundation'],
+  );
+});
+
 test('package discovery rejects noncanonical directory symlinks for Skills', (t) => {
   const fixtureRoot = createPackageFixture(
     t,

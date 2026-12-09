@@ -9,6 +9,11 @@
       "name": "skills",
       "source": ".",
       "description": "Atomic 25-Skill suite for project READMEs, human and agent writing, ticket planning, implementation planning, implementation, architecture and code review, dispatch, durable agent guidance, and explicit read-only incident-investigation."
+    },
+    {
+      "name": "factory",
+      "source": "./plugins/factory",
+      "description": "Software factory: model-invoked skills that take an idea through spec, tickets, implementation, review, shipping, verification and learning, each stage starting from the artifact the last one produced."
     }
   ]
 }
