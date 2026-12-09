@@ -1,7 +1,7 @@
 # DECISIONS.md format
 
-One `DECISIONS.md` per level. Create it when the first decision at that level is recorded, and add
-its line to the level's map.
+Up to one `DECISIONS.md` per level. A level with no decision worth recording has none. Create it
+when the first decision at that level is recorded, and add its line to the level's map.
 
 ## Template
 

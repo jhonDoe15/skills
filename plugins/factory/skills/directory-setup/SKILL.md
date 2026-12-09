@@ -53,7 +53,7 @@ come last.
 ## 4. Write the map and link it from above
 
 Write the level's map at the top of its `AGENTS.md`, in the form `project-doc-writing` gives: one
-line per doc at this level, one line per child level that has docs, and the parent link. Then add
+line per doc at this level and one line per child level that has docs. Then add
 this level's line to the parent's map. If the parent has no `AGENTS.md`, create one that holds
 only its map.
 

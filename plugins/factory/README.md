@@ -29,7 +29,7 @@ Throughout: to-humans, agent-writing and writing-foundation for writing, take-it
 Every directory level that stands as a unit (the repository root, a service, a package) can carry its own docs. Two rules tie them together:
 
 - **The linked map.** Each level's `AGENTS.md` opens with a map: one `Read <path> when <trigger>` line per doc at that level and per level below it. A fact lives at the lowest level that covers everything it applies to.
-- **The decision log.** Each level has at most one `DECISIONS.md`, which records why things there are the way they are, including ideas that were rejected.
+- **The decision log.** Each level has up to one `DECISIONS.md`, and none when nothing there needs recording. It records why things there are the way they are, including ideas that were rejected.
 
 | Skill | Writes |
 | --- | --- |

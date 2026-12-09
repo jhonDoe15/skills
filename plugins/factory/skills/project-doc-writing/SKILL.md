@@ -149,8 +149,6 @@ component. Three rules decide where a fact lives.
 - Read `DECISIONS.md` before changing something that looks wrong on purpose.
 - Read `ingest/AGENTS.md` when working on the ingestion pipeline.
 - Read `api/AGENTS.md` when working on the public API.
-
-Parent: `../AGENTS.md`
 ```
 
 The map goes at the top because an agent that lands at a level needs to know where to go before it
@@ -165,8 +163,8 @@ what they are doing, so front-load the trigger and use one trigger per line.
 
 ## Keep the decision log
 
-Each level has at most one `DECISIONS.md`. It records why things at that level are the way they
-are, in the format in [DECISIONS-FORMAT.md](DECISIONS-FORMAT.md). Read that file before adding or
+Each level has up to one `DECISIONS.md`: none when no decision there needs recording, and never
+more than one. It records why things at that level are the way they are, in the format in [DECISIONS-FORMAT.md](DECISIONS-FORMAT.md). Read that file before adding or
 changing an entry.
 
 Record a decision when a later reader would otherwise question or undo it: it was hard to reverse,

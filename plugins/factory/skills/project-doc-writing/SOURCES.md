@@ -44,12 +44,22 @@ The "Skill sources and decisions" section of the root `AGENTS.md`, read 2026-12-
 ### The map sits at the top of each level's AGENTS.md
 
 - **Status:** Adopted 2026-12-09.
-- **Rule:** Place information by level: the map opens `AGENTS.md`, one `Read <path> when <trigger>` line per doc at the level and per child level, plus a parent link.
+- **Rule:** Place information by level: the map opens `AGENTS.md`, one `Read <path> when <trigger>` line per doc at the level and per child level.
 - **Source:** Maintainer's request for doc entry points; The agents-file-writer skill before the split.
 - **Evidence:** The maintainer left the placement open ("depending on what you think is better"). Harnesses that load nested instruction files load `AGENTS.md`, so a map there is read without an extra hop; the old skill already required `Read <path> when <trigger>` pointers from the nearest loaded file.
 - **Transfer:** Applies where the harness loads nested `AGENTS.md` files.
 - **Eval:** None yet.
 - **Revisit if:** maps crowd out the rules below them, or a harness in use does not load nested AGENTS.md.
+
+### A link from each level up to its parent
+
+- **Status:** Rejected 2026-12-09.
+- **Rule:** Not adopted. The first draft ended each map with `Parent: ../AGENTS.md`.
+- **Source:** Maintainer's request for doc entry points; the maintainer's review of the first draft.
+- **Evidence:** The maintainer: "dont hink we need link up, too complex". The level above already links down to this one, which is the rule he asked for.
+- **Transfer:** Links run one way, down the tree.
+- **Eval:** None yet.
+- **Revisit if:** agents that start deep in the tree fail to find rules that live above them.
 
 ### A separate MAP.md per level
 
@@ -71,12 +81,12 @@ The "Skill sources and decisions" section of the root `AGENTS.md`, read 2026-12-
 - **Eval:** None yet.
 - **Revisit if:** the same fact has to be repeated at sibling levels often.
 
-### One DECISIONS.md per level, in the repository's own decision-record style
+### Up to one DECISIONS.md per level, in the repository's own decision-record style
 
 - **Status:** Adopted 2026-12-09.
 - **Rule:** Keep the decision log; DECISIONS-FORMAT.md: Status, Decision, Why, Source, Revisit if; rejected entries kept; titles state the decision.
 - **Source:** Maintainer's request for doc entry points; This repository's decision-record format; Matt Pocock's domain-modeling formats.
-- **Evidence:** The maintainer chose "One DECISIONS.md per level". The fields are a shortened form of the ones in the root AGENTS.md; the bar for recording comes from Matt's three conditions, plus rejected ideas likely to be proposed again.
+- **Evidence:** The maintainer chose "One DECISIONS.md per level", then asked for "upto instead, no need also to force it": a level with nothing to record has no file. The fields are a shortened form of the ones in the root AGENTS.md; the bar for recording comes from Matt's three conditions, plus rejected ideas likely to be proposed again.
 - **Transfer:** Evidence, Transfer and Eval are dropped because they are specific to skill behaviour claims.
 - **Eval:** None yet.
 - **Revisit if:** entries need the dropped fields, or the log grows too long to read at a level.
