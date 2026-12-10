@@ -73,3 +73,24 @@ https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompti
 - **Transfer:** Repos set up with Matt's conventions already have these docs.
 - **Eval:** None yet. The cross-plugin trigger eval in the factory plan's next steps will cover it.
 - **Revisit if:** the docs move.
+
+## Doc entry-point split
+
+#### Maintainer's request for doc entry points
+
+Voice and chat conversation on 2026-12-09. The maintainer asked to "expand the wrapper ... or headers of the skills plugin, meaning adding more concrete and explicit entry points". Two parts:
+
+- A rule "about the decision log and keeping sort of a linked map": "every level in the file system get linked from the levels above it and is linking levels below it, and stuff that is complementary and doesn't relate to levels below it just sits inside of it", with "the map maybe at the start, depending on what you think is better".
+- Splitting agents-file-writer: "each one of them would have its own sort of entry point skill with its own sort of additional information. So we wouldn't have to load the entire ... skill and figure out what files to load", with "most of the shared logic between them" in "a shared skill".
+
+Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXONOMY.md, CONTRIBUTING.md, TESTING.md and VERIFICATION.md, said the "decision log should maybe be part of a different setup directory or something skill that uses the other files skills", and chose "One DECISIONS.md per level". He then said: "for sure, the agents and the context ... For the other ones, I'm open to suggestions."
+
+#### Respect DECISIONS.md instead of ADRs
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** Process step 1: "respect the decisions recorded in the `DECISIONS.md` of the levels you're touching".
+- **Source:** Maintainer's request for doc entry points.
+- **Evidence:** Decisions moved from ADR files to per-level logs.
+- **Transfer:** Wording only.
+- **Eval:** None yet.
+- **Revisit if:** ADR files return.

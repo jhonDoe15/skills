@@ -53,3 +53,38 @@ https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompti
 - **Transfer:** Applies when grill-with-docs runs unattended.
 - **Eval:** None yet. The cross-plugin trigger eval in the factory plan's next steps will cover it.
 - **Revisit if:** ADRs appear that the maintainer would not have written.
+
+## Doc entry-point split
+
+#### Maintainer's request for doc entry points
+
+Voice and chat conversation on 2026-12-09. The maintainer asked to "expand the wrapper ... or headers of the skills plugin, meaning adding more concrete and explicit entry points". Two parts:
+
+- A rule "about the decision log and keeping sort of a linked map": "every level in the file system get linked from the levels above it and is linking levels below it, and stuff that is complementary and doesn't relate to levels below it just sits inside of it", with "the map maybe at the start, depending on what you think is better".
+- Splitting agents-file-writer: "each one of them would have its own sort of entry point skill with its own sort of additional information. So we wouldn't have to load the entire ... skill and figure out what files to load", with "most of the shared logic between them" in "a shared skill".
+
+Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXONOMY.md, CONTRIBUTING.md, TESTING.md and VERIFICATION.md, said the "decision log should maybe be part of a different setup directory or something skill that uses the other files skills", and chose "One DECISIONS.md per level". He then said: "for sure, the agents and the context ... For the other ones, I'm open to suggestions."
+
+#### Matt Pocock's domain-modeling formats
+
+`ADR-FORMAT.md` and `GLOSSARY-FORMAT.md` in `skills/engineering/domain-modeling` of https://github.com/mattpocock/skills at `1fffdf0c54d934d4cde43044cdf7477ec5284dfd`, read 2026-12-09. Shows: a three-part bar for recording a decision (hard to reverse, surprising without context, a real trade-off); a glossary format with tight definitions and an Avoid list; a separate `GLOSSARY-MAP.md` for repositories with several contexts.
+
+#### Decisions go to the level's DECISIONS.md instead of ADR files
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** File structure; "Record decisions sparingly"; `ADR-FORMAT.md` removed.
+- **Source:** Maintainer's request for doc entry points; Matt Pocock's domain-modeling formats.
+- **Evidence:** The maintainer chose "One DECISIONS.md per level" over an ADR folder and over both. Upstream's three-condition bar is kept.
+- **Transfer:** One decision system across the plugin.
+- **Eval:** None yet.
+- **Revisit if:** big decisions need a file each.
+
+#### Glossary format moves to glossary-md-writing
+
+- **Status:** Adopted 2026-12-09.
+- **Rule:** "Load `glossary-md-writing` by name for the file's format and placement rules"; `GLOSSARY-FORMAT.md` moved.
+- **Source:** Maintainer's request for doc entry points.
+- **Evidence:** The file's shape now has its own entry point.
+- **Transfer:** Avoids two copies of the format.
+- **Eval:** None yet.
+- **Revisit if:** domain-modeling is used without the file skill.

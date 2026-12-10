@@ -18,9 +18,13 @@ wins for its README deliverable.
 
 Select another outcome for:
 
-- agent-facing guidance (`AGENTS.md`, `CLAUDE.md`): `agents-file-writer`;
-- reference documentation pages, changelogs, release notes, and contributor guides. No suite
-  outcome owns these; handle them as ordinary requested work.
+- agent-facing guidance (`AGENTS.md`, `CLAUDE.md`): `agents-md-writing`;
+- what a level is and how it fits together (`CONTEXT.md`): `context-md-writing`;
+- term definitions (`GLOSSARY.md`): `glossary-md-writing`;
+- a whole level's doc set, including `CONTRIBUTING.md`, `TESTING.md`, `VERIFICATION.md` and
+  `TAXONOMY.md`: `directory-setup`;
+- reference documentation pages, changelogs, and release notes. No skill here owns these;
+  handle them as ordinary requested work.
 
 Before choosing a branch, name the target file. When more than one README could be meant (a
 monorepo package, a profile or organization README), ask which one.
@@ -148,6 +152,14 @@ Create or restructure is complete when:
 - the reviews ran, or the gap is reported;
 - the result lists the references read, the changes made, the files updated with it, and anything
   left unverified.
+
+## Link it into the level's map
+
+A README sits at one directory level like any other project doc. When this run creates or moves
+one, load `project-doc-writing` by name and follow its linked-map rule: add the README's line to
+the map at the top of that level's `AGENTS.md`, when the level has one. Record a decision that a
+later reader would question, such as a section deliberately left out, in the level's
+`DECISIONS.md`.
 
 A targeted correction is complete when the changed content is written and its claims are verified
 or reported as unverified. A review is complete when the ranked findings are returned and no file

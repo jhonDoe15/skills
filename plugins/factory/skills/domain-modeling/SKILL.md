@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: "Builds and sharpens a project's domain model: challenges terms, keeps the glossary and records hard-to-reverse decisions. Use when project terminology is being defined or disputed, or a decision record is being written or edited. Grill With Docs also loads it."
+description: "Builds and sharpens a project's domain model: challenges terms, keeps the glossary and records hard-to-reverse decisions. Use when project terminology is being defined or disputed in discussion, or a design decision is being settled and needs recording. Grill With Docs also loads it."
 ---
 
 # Domain Modeling
@@ -9,35 +9,28 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
+Each directory level that stands as a unit (the repository root, a service, a package) can have its
+own `GLOSSARY.md` and `DECISIONS.md`, linked from the map at the top of that level's `AGENTS.md`:
 
 ```
 /
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
+├── AGENTS.md            ← map: links the docs at and below this level
+├── GLOSSARY.md          ← terms used across the repository
+├── DECISIONS.md         ← system-wide decisions
 └── src/
+    ├── ordering/
+    │   ├── AGENTS.md
+    │   ├── GLOSSARY.md  ← terms specific to ordering
+    │   └── DECISIONS.md
+    └── billing/
+        ├── AGENTS.md
+        └── GLOSSARY.md
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
-
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
-```
-
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Terms and decisions stay in the root files while those are short. A part gets its own
+`GLOSSARY.md` or `DECISIONS.md` when it has enough of them, used only there, to earn a file. Create
+files lazily: a `GLOSSARY.md` when the first term at that level is resolved, a `DECISIONS.md` when the
+first decision there is recorded. Add each new file to its level's map.
 
 ## During the session
 
@@ -59,16 +52,16 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Load `glossary-md-writing` by name for the file's format and placement rules.
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
-### Write ADRs sparingly
+### Record decisions sparingly
 
-Write an ADR only when all three are true:
+Record a decision in the level's `DECISIONS.md` only when all three are true:
 
 1. **Hard to reverse**: the cost of changing your mind later is meaningful
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+If any of the three is missing, skip it. Also record a rejected idea that someone is likely to propose again. Load `project-doc-writing` by name and use its `DECISIONS-FORMAT.md`.

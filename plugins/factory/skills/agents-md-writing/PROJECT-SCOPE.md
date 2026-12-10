@@ -11,7 +11,7 @@ commands, ownership, recurring failure modes, and policy gaps. Ask only about po
 sources cannot resolve. Discovery is complete when each of those concerns has an explicit
 disposition.
 
-Use the failure-audit workflow from the main skill. Do not accept generated guidance as authority.
+Use the failure-audit workflow that `agents-md-writing` points to. Do not accept generated guidance as authority.
 
 Keep enough project description to prevent repeated blind exploration:
 
