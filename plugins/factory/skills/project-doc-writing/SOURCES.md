@@ -41,7 +41,139 @@ Chat on 2026-12-10, after the first trial: "if we have even at root something th
 
 https://code.claude.com/docs/en/memory, read 2026-12-09. Shows: Claude Code reads `AGENTS.md` when no `CLAUDE.md` is present, loads a subdirectory's `AGENTS.md` when it reads a file there, and advises "target under 200 lines per CLAUDE.md file".
 
+### The two reviews of the second Nitpicker trial
+
+Two reviewer agents with fresh context, run on 2026-12-10 against the `docs-map-trial` branch of https://github.com/jhonDoe15/nitpicker at `1fd69e452a` and the skill text at `5721fa6`. The first used the generated map on four tasks and tried to update it. The second followed `directory-setup` blind on the same repository and compared its result with the trial. Shows: both runs chose the same three files, but only one of six group labels matched, and line membership, order, path count per line and trigger wording all differed; 12 of the trial's 34 map lines broke any one shape (two paths, a placeholder path that did not exist, a directory, second sentences, `before` against `when`); one line pointed to the wrong doc; the largest targets had no section hint (`docs/internals.md` is 953 lines but 818 KB); about 35 of 233 Markdown files were linked while the decision log said every doc was; nothing told a later agent where a new line goes. Stops applying: one repository, simulated use by the reviewers, no monorepo.
+
+### The maintainer's approval of the review changes
+
+Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to, including the label set "Before any change", "How it works", "Using it", "Releasing" and "Parts below", the maintainer answered: "Apply them". Earlier the same day he asked for the tree to be "clearer to reuse and consistent to generate easily guides by steps".
+
+### The third Nitpicker trial
+
+`directory-setup` run by hand under the fixed form on 2026-12-10; result on the same `docs-map-trial` branch. Shows: a root map of 76 lines and an `engine/AGENTS.md` map of 15 lines; the check script passes with 230 of 234 Markdown files reached and the other four listed as not mapped; all per-rule pages are reached through their index pages. It also showed that the manifest test for a level matched 16 manifests inside fixtures and samples, and that `docs/internals.md` has two headings twice. Stops applying: one repository; no fresh agent has used this map.
+
 ## Decisions
+
+### Every map line has one fixed shape
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "The line": ``- Read `<path>` when <trigger>.`` with an optional ``, section "<heading>",``; one existing file; the path is the only thing in backticks; always `when`; one sentence.
+- **Source:** The two reviews of the second Nitpicker trial; The maintainer's approval of the review changes.
+- **Evidence:** 12 of 34 lines in the reviewed map broke the pattern, and the blind run differed from it in path count per line, summaries and `before` against `when`.
+- **Transfer:** A fixed shape is what lets a second run, a later agent and a script agree.
+- **Eval:** `test/factory-doc-map.test.js`, "lines that break the fixed shape are reported".
+- **Revisit if:** triggers regularly need a second sentence to be usable.
+
+### A map line can point at one section of a long file
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "The line": the section shape, with the heading's text written without its backticks; several lines per file, one per section.
+- **Source:** The two reviews of the second Nitpicker trial; The third Nitpicker trial.
+- **Evidence:** The first reviewer: `docs/internals.md` is 818 KB, `docs/usage.md` 658 KB and `engine/README.md` 247 KB, and "search it" was the only hint. In the third trial those three files got 17, 21 and 14 section lines.
+- **Transfer:** Which sections get a line is still a judgment; the skill only fixes the shape.
+- **Eval:** Same test, the missing-heading case; "group membership and order are checked where they are mechanical" for section order.
+- **Revisit if:** two runs pick visibly different sections for the same file.
+
+### One line for every top-level section of any file past a size
+
+- **Status:** Rejected 2026-12-10.
+- **Rule:** Not adopted.
+- **Source:** The third Nitpicker trial.
+- **Evidence:** It would have added 32 lines for `docs/go-preset.md` and `spec/checks.md`, a single-topic design doc and a generated catalogue, where one trigger covers the whole file.
+- **Transfer:** Left as judgment: use sections when the trigger needs only part of the file.
+- **Eval:** None.
+- **Revisit if:** section choice turns out to be the main source of difference between runs.
+
+### Five fixed group labels, in a fixed order, assigned by first match
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "The groups": `Before any change:`, `How it works:`, `Using it:`, `Releasing:`, `Parts below:`; always used; first-match order Parts below, Before any change, Releasing, Using it, otherwise How it works.
+- **Source:** The two reviews of the second Nitpicker trial; The maintainer's approval of the review changes.
+- **Evidence:** One of six labels matched between the trial and the blind run. The label set is the second reviewer's, approved by the maintainer. What `How it works:`, `Using it:` and `Releasing:` hold, and the first-match order, were written for this change and have no recorded source beyond it.
+- **Transfer:** Only `Parts below:` is mechanical (a path in a subdirectory other than `docs/`); the others rest on who the doc is for.
+- **Eval:** "labels come from the fixed list, in order, and none is empty" and "group membership and order are checked where they are mechanical".
+- **Revisit if:** docs regularly fit none of the groups, or two runs assign the same doc to different groups.
+
+### Lines are sorted by path within a group
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "The groups": plain character order; lines for one file follow the order of its sections.
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** Order within groups differed between the two runs, and the first reviewer could not tell where a new line would go.
+- **Transfer:** Any fixed order would do; path order needs no judgment and a script can check it.
+- **Eval:** "group membership and order are checked where they are mechanical".
+- **Revisit if:** path order hides the lines agents need most.
+
+### The file starts with its title, then `## Map`
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "Where it sits".
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** The reviewed map had an introductory sentence before its first line, and "at the top" was undefined.
+- **Transfer:** A fixed heading is what a script and a later agent look for.
+- **Eval:** "the map heading and the keeping-current section are required at the root".
+- **Revisit if:** a harness needs something else first in the file.
+
+### A family of pages gets one line, for its index page
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "What gets a line": member pages get no lines; a doc is reached when a map line names it or a reached doc links to it; a family with no index is reported, not given an index during setup.
+- **Source:** The two reviews of the second Nitpicker trial; The third Nitpicker trial.
+- **Evidence:** The reviewed map mentioned the Java preset's 67 rule pages but not Kotlin's 31, Python's 20 or TypeScript's 17. In the third trial 76 root lines reach 230 of 234 files, with every rule page reached through its index.
+- **Transfer:** Applies where index pages exist; where they do not, the gap is reported.
+- **Eval:** "a map in the fixed form passes, and index pages reach their member pages" and "a doc that no map line or linked doc reaches is reported".
+- **Revisit if:** a repository has large families with no index pages.
+
+### A level is the root, or a directory with a manifest or its own AGENTS.md
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level, first paragraph: `docs/` is never a level; manifests inside fixtures, samples or vendored code do not count.
+- **Source:** The two reviews of the second Nitpicker trial; The third Nitpicker trial.
+- **Evidence:** The second reviewer: "stands as a unit" is not observable. The third trial: the manifest test alone matched 16 fixture and sample manifests in Nitpicker, which is why they are excluded.
+- **Transfer:** The script does not check this; it decides only where lower files of a type may live.
+- **Eval:** None.
+- **Revisit if:** a real project has no manifest and no `AGENTS.md`.
+
+### Existing docs are mapped on a first setup, not split or copied
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Place information by level, rule 5; Keep the decision log, "Do not copy a decision that another doc already records".
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** The second reviewer had to guess whether to split `CONTRIBUTING.md` into `CONTEXT.md` and `TESTING.md`. The reviewed decision log had copied two evaluations that existing docs already record.
+- **Transfer:** Restructuring someone's doc is a separate change that its maintainer asks for.
+- **Eval:** None.
+- **Revisit if:** maintainers expect a setup to reorganise their docs.
+
+### The root AGENTS.md carries a "Keeping this map current" section
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Write the map, "Keeping it current": fixed text directly after the map, with a `Not mapped:` line for files that are not docs. Root only; lower maps do not repeat it.
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** The first reviewer's update test: nothing said where a new line goes, what order lines take, or what to do when a doc is deleted.
+- **Transfer:** The rules travel with the tree, so an agent without this skill can still update it. The proposal was to write it into every `AGENTS.md`; it is in the root only, so that it is stated once.
+- **Eval:** "the map heading and the keeping-current section are required at the root" and "a \"Not mapped\" line excludes files from the reachability check".
+- **Revisit if:** agents working deep in a monorepo update lower maps wrongly.
+
+### A script checks the form
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Verify the result: `scripts/check-doc-map.js` checks the title and map heading, every line's shape, labels and order, sort order, that each path and section exists, same-type links, and that every Markdown file is reached.
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** Both reviewers asked for a link check; the reviewed map failed the skill's own "every path resolves" check with a placeholder path, and nobody had run anything.
+- **Transfer:** It does not check trigger wording, group assignment other than `Parts below:`, or what counts as a level.
+- **Eval:** `test/factory-doc-map.test.js`, 10 tests.
+- **Revisit if:** the script rejects maps the maintainer considers good.
+
+### Decisions go only in DECISIONS.md, written to last
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Keep the decision log: the file is created with its first entry; entries read the same a year later; no copies of decisions recorded elsewhere. DECISIONS-FORMAT.md: status line is status and date only; same-date entries latest on top; run notes do not belong.
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** The second reviewer found the skill both allowing one or two decisions in an `AGENTS.md` section and requiring a file at the first entry. The first found four of six entries in the reviewed log were notes about the trial, citing its branch and an approval.
+- **Transfer:** Replaces the option of keeping short decisions in `AGENTS.md`.
+- **Eval:** None.
+- **Revisit if:** single decisions end up in one-entry files that nobody reads.
 
 ### One shared routine, loaded by name by each file skill
 
@@ -125,7 +257,7 @@ https://code.claude.com/docs/en/memory, read 2026-12-09. Shows: Claude Code read
 
 ### Map lines are grouped under short labels
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-10 (adopted earlier the same day; replaced by the five fixed labels above).
 - **Rule:** Place information by level: when a map passes about ten lines, group the lines by when they are needed.
 - **Source:** The Nitpicker trial.
 - **Evidence:** Nitpicker keeps about 20 docs in `docs/`, so its root map has about 30 lines; a flat list of that length was hard to scan.

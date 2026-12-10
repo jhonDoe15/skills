@@ -119,3 +119,13 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** Same rule.
 - **Eval:** None yet.
 - **Revisit if:** never.
+
+### The map's form is taken from project-doc-writing
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** What the file is: "opens with its title and the level's map, in the fixed form"; Loads and pointers: "a map line in the fixed shape".
+- **Source:** The two reviews of the second Nitpicker trial (see the `project-doc-writing` record).
+- **Evidence:** The form is defined once, in the shared routine, so this skill only points to it.
+- **Transfer:** Wording only.
+- **Eval:** `test/factory-doc-map.test.js`.
+- **Revisit if:** never.

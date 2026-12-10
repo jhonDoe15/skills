@@ -13,7 +13,8 @@ belongs, how to write without losing anything, and how to check the result.
 Two rules hold for every doc:
 
 - **The linked map.** Each file type forms a tree across directory levels, general above and
-  specific below, and every doc is reachable from a map at or above its level. See [Place information by level](#place-information-by-level).
+  specific below, and every doc is reachable from a map at or above its level. See
+  [Place information by level](#place-information-by-level) and [Write the map](#write-the-map).
 - **The decision log.** A decision that a later reader would question is recorded in that level's
   `DECISIONS.md`. See [Keep the decision log](#keep-the-decision-log).
 
@@ -128,11 +129,16 @@ user approved dropping it. Completeness matters more than a line target.
 
 ## Place information by level
 
-A level is a directory that stands as a unit: the repository root, a project or service in a
-monorepo, a package, a component. Each file type forms its own tree across the levels: the root
-`AGENTS.md` and each project's `AGENTS.md`, the root `GLOSSARY.md` and each project's
-`GLOSSARY.md`, and so on. A reader can then tell from where something is written whether it is
-general to the bigger folder or specific to one project.
+A level is the repository root, or a directory below it that has its own build or package manifest
+(for example `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `pom.xml`, `build.gradle`
+or a plugin manifest) or its own `AGENTS.md`. A manifest inside test fixtures, samples or vendored
+code does not make a level. A `docs/` folder is never a level: it belongs to the level that
+contains it.
+
+Each file type forms its own tree across the levels: the root `AGENTS.md` and each project's
+`AGENTS.md`, the root `GLOSSARY.md` and each project's `GLOSSARY.md`, and so on. A reader can then
+tell from where something is written whether it is general to the bigger folder or specific to one
+project.
 
 1. **General above, specific below.** A file at an upper level holds what is true for everything
    under it. A file of the same type at a lower level holds only what is specific to that level:
@@ -148,69 +154,168 @@ general to the bigger folder or specific to one project.
    further down. As a rough feel: a section of `AGENTS.md` that runs past a screen, around 30
    lines, is worth a second look, and so is an `AGENTS.md` approaching 200 lines, because it loads
    for every reader of the level. When something moves, move the content with the narrowest scope
-   first. A doc that is read on demand, such as a README or an internals page, is not split for
-   length alone.
+   first.
 4. **State each fact once.** When content moves out or down, the upper file keeps a link to it
    and nothing else about it.
-5. **Link the trees.** Two kinds of link make the docs reachable:
-   - **The map**, at the top of a level's `AGENTS.md`: one line for each separate doc at this
-     level and each doc below it that this level's readers need. Each line is a pointer with its
-     trigger, in the form `Read <path> when <trigger>`. A line can point straight to a doc several
-     directories down; the directories in between need no files of their own.
-   - **Same-type links**, at the top of an upper file that has more specific files below it: one
-     line per lower file of the same type, saying which level it is for.
-
-```md
-## Map
-
-Before any change:
-
-- Read `CONTRIBUTING.md` before making any change here.
-- Read `DECISIONS.md` before changing something that looks wrong on purpose.
-
-Projects:
-
-- Read `services/billing/AGENTS.md` when working on billing. It adds billing's own rules to these.
-- Read `services/ingest/README.md` when working on the ingestion pipeline.
-- Read `tools/bench/README.md` before changing the benchmark harness.
-```
-
-```md
-# Testing
-
-More specific: `services/billing/TESTING.md` adds billing's contract tests to what is below.
-```
-
-The map goes at the top because an agent that lands at a level needs to know where to go before it
-needs the rules for staying. When a map is long enough to be hard to scan, group the lines under
-short labels by when they are needed, as above.
+5. **Leave existing docs alone on a first setup.** When a level gets its map for the first time,
+   map the docs that already exist. Do not split them, move their sections, or copy what they say
+   into a new file. Where an existing doc is long, point the map line at the section that the
+   trigger needs. Restructuring an existing doc is a separate change that its maintainer asks for.
 
 A lower level gets its own `AGENTS.md` when it has rules of its own, or enough docs that listing
 them above would crowd the upper map. A directory whose only doc is a README is linked directly
 from the nearest map above it. Do not create a file that holds nothing but a pointer to one other
 file.
 
-When a doc is created, moved or deleted, update the nearest map above it, and the same-type link
-in the upper file if there is one, in the same run. A doc that no link reaches is an orphan: either
-link it or delete it.
+## Write the map
 
-A Markdown link is a pointer, not an import. Agents follow a pointer only when its trigger matches
-what they are doing, so front-load the trigger and use one trigger per line.
+The map's form is fixed, so that two runs on the same repository write the same map and a script
+can check it. Judgment goes into which docs deserve to exist and how each trigger is worded.
+Everything else follows the rules below.
+
+### Where it sits
+
+`AGENTS.md` starts with a `#` title: the directory's name, or the repository's name at the root.
+An existing title stays as it is. `## Map` comes directly after the title, with nothing between
+them. The level's own rules follow under later headings.
+
+### The line
+
+Every map line has exactly one of these two shapes:
+
+```md
+- Read `<path>` when <trigger>.
+- Read `<path>`, section "<heading>", when <trigger>.
+```
+
+- `<path>` is one existing file, written relative to this `AGENTS.md`. It is never a directory,
+  a pattern or a placeholder.
+- The path is the only thing in backticks.
+- The word is always `when`. The line is one sentence, with no summary of the file after it.
+- Use the section shape when the file is long and the trigger needs only part of it. `<heading>`
+  is the text of a heading in that file, without its backticks. A file can have several lines, one
+  per section.
+
+A Markdown link is a pointer, not an import. Agents follow a line only when its trigger matches
+what they are doing, so word the trigger as the task or decision that should send them there.
+
+### What gets a line
+
+- Each separate doc at this level, including the docs in its `docs/` folder.
+- Each doc in a directory below, unless that directory or one above it has its own `AGENTS.md`.
+  In that case this map links that `AGENTS.md` only, and the lower map links the rest.
+- A family of pages gets one line, for its index page: the page that links the others. Member
+  pages never get lines. When a family has no index page, give it no lines and report it as
+  unreached. Do not write an index page during a setup.
+- `AGENTS.md` itself gets no line in its own map.
+
+A doc is reached when a map line names it, or when a reached doc links to it with a Markdown
+link. Every Markdown file in the repository should be reached, apart from the patterns the root
+`AGENTS.md` lists as not mapped.
+
+### The groups
+
+Lines sit under these labels, in this order. Use every label that has a line and omit the others.
+Use labels even when the map is short. A label is a plain line that ends with a colon.
+
+| Label | Holds |
+| --- | --- |
+| `Before any change:` | This level's `CONTRIBUTING.md`, `TESTING.md`, `VERIFICATION.md`, `TAXONOMY.md`, `GLOSSARY.md` and `DECISIONS.md`, and any doc that one of them tells contributors to read before changing something |
+| `How it works:` | Docs for people changing this level: `CONTEXT.md`, internals, design notes, evaluations and proposals |
+| `Using it:` | Docs for people using what this level produces: `README.md`, usage, configuration, setup, troubleshooting and examples |
+| `Releasing:` | Docs about cutting, versioning or announcing a release, including a changelog |
+| `Parts below:` | Every line whose path is in a subdirectory other than `docs/` |
+
+Assign each line to the first group that fits, testing them in this order: `Parts below:`,
+`Before any change:`, `Releasing:`, `Using it:`, and otherwise `How it works:`.
+
+Within a group, sort the lines by path in plain character order, which puts uppercase before
+lowercase. Lines for the same file follow the order of their sections in that file.
+
+### Same-type links
+
+An upper file that has more specific files of the same type below it links to them directly under
+its title, in this shape:
+
+```md
+# Testing
+
+More specific:
+
+- `services/billing/TESTING.md` for billing.
+```
+
+Each line names one lower file of the same type and the level it is for.
+
+### Keeping it current
+
+Directly after the map in the root `AGENTS.md`, write this section, so that the rules travel with
+the tree and a later agent can update the map without this skill. Lower maps follow it and do not
+repeat it. List under "Not mapped" the patterns for Markdown files that are not docs, such as
+release notes under `.github/` or test fixtures, and leave that line out when there are none.
+
+```md
+## Keeping this map current
+
+- Every map line is ``- Read `<path>` when <trigger>.`` It names one existing file and can add ``, section "<heading>",`` after the path.
+- The groups come in this order: Before any change, How it works, Using it, Releasing, Parts below. Any line whose path is in a subdirectory other than `docs/` goes under Parts below.
+- Lines in a group are sorted by path. Lines for one file follow the order of its sections.
+- When a doc is added, add its line. When a doc is moved or deleted, change or remove its line.
+- A family of pages gets one line, for its index page. The index page links its member pages.
+- Not mapped: `.github/**`.
+```
+
+### A whole map
+
+```md
+# acme
+
+## Map
+
+Before any change:
+
+- Read `CONTRIBUTING.md` when making any change here.
+- Read `DECISIONS.md` when something looks wrong on purpose.
+
+How it works:
+
+- Read `docs/internals.md`, section "Ingest pipeline", when changing how events are ingested.
+- Read `docs/internals.md`, section "Storage format", when changing what is written to disk.
+
+Using it:
+
+- Read `README.md` when you need what acme does for its users.
+
+Parts below:
+
+- Read `services/billing/AGENTS.md` when working on billing.
+- Read `tools/bench/README.md` when changing the benchmark harness.
+
+## Keeping this map current
+
+...
+```
+
+When a doc is created, moved or deleted, update the nearest map above it, and the same-type link
+in the upper file if there is one, in the same run.
 
 ## Keep the decision log
 
 Each level has up to one `DECISIONS.md`: none when no decision there needs recording, and never
-more than one. It records why things at that level are the way they are, in the format in [DECISIONS-FORMAT.md](DECISIONS-FORMAT.md). Read that file before adding or
-changing an entry.
+more than one. It records why things at that level are the way they are, in the format in
+[DECISIONS-FORMAT.md](DECISIONS-FORMAT.md). Read that file before adding or changing an entry.
 
 Record a decision when a later reader would otherwise question or undo it: it was hard to reverse,
 it looks wrong without its context, or it came out of a real trade-off. Record a rejected idea when
 someone is likely to propose it again. A doc-writing run records its own such decisions too, for
-example why a section was moved to another level.
+example why a doc was left out. Write each entry so that it reads the same a year later: state
+the decision and its reason, and leave out the run that produced it.
 
-A decision is placed like any other content: in the log of the level whose readers need it. A
-level with only one or two short decisions can keep them in a section of its `AGENTS.md` until
-they earn a file.
+Do not copy a decision that another doc already records. Map that doc instead, so the decision
+stays in one place.
+
+A decision is placed like any other content: in the log of the level whose readers need it. The
+file is created with its first entry.
 
 ## Verify the result
 
@@ -218,8 +323,10 @@ Before reporting completion:
 
 - Re-read the changed files in the order a reader reaches them, starting from the map above them.
 - Account for every moved or deleted fact against the ledger.
-- Walk the map: every separate doc at or below this level is reached by a line in this map or in
-  a map above it, and every path resolves.
+- Run the map check from the repository root: `node scripts/check-doc-map.js <repository root>`,
+  where the script is in this skill's folder. It checks the title and map heading, every line's
+  shape, the labels and their order, the sort order, that each path and section exists, and that
+  every Markdown file is reached. Fix what it reports, or report why a finding stands.
 - Look again at placement: a section of `AGENTS.md` that most readers of the level would skim
   past, a lower file that repeats its upper file, and any file that only points to one other
   file.

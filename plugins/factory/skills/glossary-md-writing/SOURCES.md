@@ -42,3 +42,13 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** One map mechanism instead of two.
 - **Eval:** None yet.
 - **Revisit if:** context relationships need a dedicated file.
+
+### Avoid lists only words the repository does not use for the concept
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Finding the terms, and the last check: keep the more frequent word as the term, report the other as a conflict, and list a word under Avoid only when the repository does not use it or the maintainer ruled it out. GLOSSARY-FORMAT.md, "Be opinionated", gains the same limit.
+- **Source:** The two reviews of the second Nitpicker trial (see the `project-doc-writing` record).
+- **Evidence:** The reviewed glossary listed "baseline", "suppression", "violation" and "identity key" under Avoid. Nitpicker's own docs use them 108, 47, 67 and 4 times.
+- **Transfer:** Upstream's rule suits an interview with the maintainer present; a setup run on its own has no authority to rule words out.
+- **Eval:** None.
+- **Revisit if:** glossaries stop steering anyone away from a confusing word.

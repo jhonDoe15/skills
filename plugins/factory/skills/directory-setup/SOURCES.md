@@ -68,3 +68,33 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** Applies to every level.
 - **Eval:** None yet.
 - **Revisit if:** maintainers want the full set present everywhere for uniformity.
+
+### Step 1 ends with an inventory of every Markdown file
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Step 1: list every Markdown file at or below the level and note whether each is a separate doc, an index page, a member page or not a doc.
+- **Source:** The two reviews of the second Nitpicker trial (see the `project-doc-writing` record).
+- **Evidence:** The second reviewer had to choose whether `SKILL.md` files, the changelog, release notes and 136 per-rule pages count as docs.
+- **Transfer:** The inventory is what step 4 maps and what the check script verifies.
+- **Eval:** None.
+- **Revisit if:** the inventory is too slow on large repositories.
+
+### Step 4 is five ordered sub-steps
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Step 4: title and heading, lines, groups and sort, the keeping-current section at the root, the line in the map above.
+- **Source:** The maintainer's approval of the review changes; The two reviews of the second Nitpicker trial.
+- **Evidence:** The maintainer asked for generation "guides by steps"; the old step said "grouped under short labels when the list is long enough", which two runs read differently.
+- **Transfer:** Each sub-step produces something the check script can verify.
+- **Eval:** `test/factory-doc-map.test.js`.
+- **Revisit if:** the steps are followed and maps still differ.
+
+### Step 6 runs the check script
+
+- **Status:** Adopted 2026-12-10.
+- **Rule:** Step 6: the script passes, and each unreached file is given a line, listed as not mapped, or reported as a family with no index.
+- **Source:** The two reviews of the second Nitpicker trial.
+- **Evidence:** The old check, "every doc this run wrote can be reached", was not something an agent could execute.
+- **Transfer:** Applies to any repository with Node available.
+- **Eval:** `test/factory-doc-map.test.js`.
+- **Revisit if:** the script is unavailable where the skill runs.

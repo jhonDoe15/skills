@@ -18,8 +18,9 @@ history and preferences are the source of truth.
 ## What the file is
 
 `AGENTS.md` tells an agent how to change what lives at this level, what it must preserve, and how
-to work with the maintainer. It opens with the level's map, then holds the rules that apply to the
-whole level.
+to work with the maintainer. It opens with its title and the level's map, in the fixed form that
+`project-doc-writing` gives under "Write the map", then holds the rules that apply to the whole
+level.
 
 A README helps people understand, evaluate, install or use a project. `CONTEXT.md` explains what
 the level is. `AGENTS.md` is neither: include only enough description to support correct decisions,
@@ -94,8 +95,8 @@ Keep the two apart:
 - **Loads/imports:** the platform applies another instruction file automatically.
 - **Read when:** an agent follows a pointer for an observable task or decision.
 
-For each harness in use, start from a main file proven to load. Every reference needs a direct
-`Read <path> when <trigger>` line from the nearest loaded main or nested instruction file. Reject
+For each harness in use, start from a main file proven to load. Every reference needs a map line
+in the fixed shape from the nearest loaded main or nested instruction file. Reject
 orphan references, pointer cycles, scope inversion, and guidance that contradicts what a parent
 level says. Use a scoped rule or a model-invoked skill when automatic loading is required.
 

@@ -28,7 +28,14 @@ Throughout: to-humans, agent-writing and writing-foundation for writing, take-it
 
 Every directory level that stands as a unit (the repository root, a service, a package) can carry its own docs. Two rules tie them together:
 
-- **The linked map.** A level's `AGENTS.md` opens with a map: one `Read <path> when <trigger>` line for each separate doc at or below that level. Each file type forms its own tree across levels: an upper file holds what is general to the bigger folder, and a lower file of the same type holds only what is specific to its project, linked from the upper one. Short content stays inline in the level's own file; when to split is a judgment, not a line count. No file exists just to point at one other file.
+- **The linked map.** Each file type forms its own tree across levels: an upper file holds what is general to the bigger folder, and a lower file of the same type holds only what is specific to its project, linked from the upper one. A level's `AGENTS.md` opens with a map in a fixed form, so two runs write the same map and a script can check it:
+  - Every line is ``- Read `<path>` when <trigger>.`` It names one existing file and can point at one section of it.
+  - Lines sit under five labels in a fixed order (Before any change, How it works, Using it, Releasing, Parts below) and are sorted by path.
+  - A family of pages gets one line, for its index page.
+  - The root `AGENTS.md` carries a short "Keeping this map current" section, so a later agent can update the map without the plugin.
+  - `project-doc-writing/scripts/check-doc-map.js` checks all of it, including that every Markdown file is reached.
+
+  Short content stays inline in the level's own file; when to split is a judgment, not a line count. On a first setup, existing docs are mapped as they are, not split or copied. No file exists just to point at one other file.
 - **The decision log.** Each level has up to one `DECISIONS.md`, and none when nothing there needs recording. It records why things there are the way they are, including ideas that were rejected.
 
 | Skill | Writes |
@@ -56,5 +63,5 @@ The copies differ from their upstreams in four ways:
 - **Trigger evals.** The canonical skills' evals were not copied. The plugin needs one trigger eval across all its skills, with near-miss requests for the pairs most likely to compete: how and incident-investigation, how and why, the three review skills, grill-with-docs and to-spec, the three learning skills, and to-humans and agent-writing.
 - **Hidden helpers.** Check that the model does not pick a skill marked `user-invocable: false` for unrelated requests in Claude Code.
 - **File definitions.** What `CONTEXT.md`, `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md` and `VERIFICATION.md` hold is a first draft with no recorded source. The root AGENTS.md of this repository still describes `CONTEXT.md` and `docs/adr/` the old way.
-- **The map in practice.** Tried twice on Nitpicker. The first rule, lowest level for everything and an `AGENTS.md` at every level, produced 16 map-only files; the length-and-scope rule above replaced it. No fresh agent has been tested following a map yet, and it has not been tried on a monorepo with several projects, where the general-above, specific-below trees matter most.
+- **The map in practice.** Tried three times on Nitpicker, with two reviews in between; the result is on that repository's `docs-map-trial` branch. Still open: which sections of a long file get their own line is a judgment, no fresh agent has used the final map on a real task, and it has not been tried on a monorepo with several projects, where the general-above, specific-below trees matter most.
 - **Nitpicker.** Implement and Take Ticket do not run Nitpicker or load its language skills yet.

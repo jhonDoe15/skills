@@ -32,8 +32,11 @@ own entry and says how it narrows the upper one.
 ## Finding the terms
 
 Collect candidates from the code's type, table and module names, from existing docs, and from how
-the maintainer talks about the work. Where two words are used for one concept, pick one and list
-the other under Avoid. Where one word is used for two concepts, that is a conflict to settle, not
+the maintainer talks about the work. Where two words are used for one concept, keep the one the
+repository uses more often as the term, and name the other in the report as a conflict for the
+maintainer to settle. List a word under Avoid only when the repository does not use it for this
+concept, or when the maintainer has ruled it out: an Avoid word that the level's own docs use
+contradicts them. Where one word is used for two concepts, that is a conflict to settle, not
 to paper over: load `domain-modeling` when the user is there to settle it, and otherwise record
 both uses and list the conflict as an open question in the report.
 
@@ -45,3 +48,5 @@ In Verify, on top of the shared checks:
 - No term is defined twice across this level and the levels above it without the child saying how
   it differs.
 - No definition describes implementation.
+- Search the level's docs for every word listed under Avoid. One that the docs use for the same
+  concept comes off the list and goes into the report.
