@@ -1,7 +1,7 @@
 # DECISIONS.md format
 
 Up to one `DECISIONS.md` per level. A level with no decision worth recording has none. Create it
-when the first decision at that level is recorded, and add its line to the level's map.
+when the first decision at that level is recorded.
 
 ## Template
 
@@ -43,6 +43,6 @@ argue with that entry. Change an entry's status instead of deleting it.
 - Rules for how to work here. Those go in `AGENTS.md` or `CONTRIBUTING.md`, with a decision entry
   only when the rule itself needs defending.
 - A decision that another doc already records, such as an evaluation with its own conclusion.
-  Map that doc; a second copy goes stale.
+  Leave it there; a second copy goes stale.
 - Notes about the run that wrote the docs: a trial's name, a branch, who approved what. State the
   decision so that it reads the same a year later.

@@ -53,11 +53,75 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 `directory-setup` run by hand under the fixed form on 2026-12-10; result on the same `docs-map-trial` branch. Shows: a root map of 76 lines and an `engine/AGENTS.md` map of 15 lines; the check script passes with 230 of 234 Markdown files reached and the other four listed as not mapped; all per-rule pages are reached through their index pages. It also showed that the manifest test for a level matched 16 manifests inside fixtures and samples, and that `docs/internals.md` has two headings twice. Stops applying: one repository; no fresh agent has used this map.
 
+### The maintainer's review of the third Nitpicker trial
+
+Chat on 2026-12-15, after he read the draft pull request jhonDoe15/nitpicker#3593. On the 76-line map: "it mostly seems like a very verbose map ... You shouldn't list every single layout ... when linking from the agents MD to the README or any other page". Then: "I think we took the map idea too literally and should tone it down to the things that are more appropriate." Then, choosing the direction: "It may be even better that we don't create the links and maps, and only when it's needed sort of we create the links, and otherwise we have a hierarchy of the different files, and that's it." On `AGENTS.md`: "maybe we should have the core values or rules of the project there, distil it down pretty generally but concisely with more details in the different files".
+
+### Studies of agent instruction files, read 2026-12-15
+
+Each was read through a fetch tool that summarises the page, so the figures are from its summaries. None tests this design as a whole, and none uses a monorepo.
+
+- **Gloaguen and others, "Evaluating AGENTS.md"** (https://arxiv.org/abs/2602.11988; a poster at an ICLR 2026 workshop). 438 tasks, four agents. Shows: agents follow instructions in the file (a named tool was used about 1.6 times per task against under 0.01 when not named); context files "are not effective at providing a repository overview", measured as steps before the agent first touches a file the real fix changed; cost rose about 20% with no significant gain in success; human-written files "should only contain specific additional instructions beyond what is already available in the codebase". An overview here is a section inside the context file that describes the codebase, in four of twelve developer files by listing directories. Stops applying: it tests content inside the always-loaded file, not separate docs read on demand.
+- **Gao and Chen, "From Agent Behaviour to Agent-Friendly Documentation"** (https://arxiv.org/pdf/2608.20195; preprint). 557 real agent sessions. Shows: instruction files took 35.4% of documentation interactions, README 6.5%, architecture docs 4.0%, contributing guides one event; following a reference from one document to another was "entirely unattested". Stops applying: reads directed by an instruction file were not measured separately, and glossaries were not a category.
+- **McMillan, "Instruction Adherence in Coding Agent Configuration Files"** (https://arxiv.org/pdf/2605.10039; preprint). 1,650 Claude Code sessions. Shows: no significant effect on compliance from file size (25 to 500 lines), instruction position, or adding nested per-directory files (67.7% to 61.7%, not significant; a drop of about six points could not be ruled out). Stops applying: one trivial instruction, two TypeScript repositories.
+- **Galster and others, "Configuring Agentic AI Coding Tools"** (https://arxiv.org/html/2602.14690v4; ACM AIware '26). 2,853 repositories. Shows: "layering multiple context files in a single repository creates a risk of redundant or conflicting instructions"; hierarchical structuring is suggested and not tested.
+- **Vercel, "AGENTS.md outperforms skills in our agent evals"** (https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals; company blog). Shows: an index of framework docs inside `AGENTS.md` passed 100% of their evals against 53% with no docs. The index was one line per directory listing its file names, with no descriptions, pointing at a `.next-docs/` folder of documentation for framework features newer than the model's training. Stops applying: the docs held knowledge the model lacked; the number of evals and the model are not stated.
+
 ## Decisions
+
+### No map and no index: the hierarchy of files is the structure
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Place information by level, second paragraph; Link only when needed, first paragraph.
+- **Source:** The maintainer's review of the third Nitpicker trial; Studies of agent instruction files.
+- **Evidence:** The maintainer found the 76-line map "a very verbose map" and chose "a hierarchy of the different files, and that's it". Gao and Chen: link-following between documents was unattested in 557 sessions. Gloaguen and others: overviews in the context file did not get agents to the relevant files sooner.
+- **Transfer:** Against it: Vercel's docs index did very well, for documentation the model could not have known. A repository's own internals are similar in that respect, so this is the result to watch.
+- **Eval:** `test/factory-docs-check.test.js` covers only what the script checks; nothing measures whether agents find docs without a map.
+- **Revisit if:** a test on a real repository shows agents missing docs that a map would have surfaced.
+
+### A shorter map: one line per doc, or a short list of the main docs
+
+- **Status:** Rejected 2026-12-15.
+- **Rule:** Not adopted. Both were drafted for Nitpicker, at about 41 and 12 lines.
+- **Source:** The maintainer's review of the third Nitpicker trial.
+- **Evidence:** Shown both, with a third draft of rules with inline references, he first leaned to the rules draft and the one-line-per-doc draft, then chose the hierarchy with no map over all three.
+- **Transfer:** The rules draft survives as the core rules in `agents-md-writing`.
+- **Eval:** None.
+- **Revisit if:** the hierarchy alone leaves agents without docs they need.
+
+### A link is written in two cases only
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Link only when needed: a rule depends on a doc, or a doc must be read and would not be opened unprompted. Never to record that a file exists; never a doc's sections.
+- **Source:** The maintainer's review of the third Nitpicker trial; Studies of agent instruction files.
+- **Evidence:** The maintainer: "only when it's needed ... we create the links". Gao and Chen: contributing guides were opened once in 557 sessions while instruction files took 35.4% of documentation interactions, so a doc that must be read has to be named where agents read.
+- **Transfer:** The two cases are this change's reading of "needed"; the maintainer accepted them in chat.
+- **Eval:** `test/factory-docs-check.test.js`, "a path that an AGENTS.md names has to exist where it points".
+- **Revisit if:** a third kind of link keeps turning up that neither case covers.
+
+### The root AGENTS.md names the file types in one sentence
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Link only when needed, "Name the file types once": one sentence listing the types the repository uses, with an instruction to read the ones in the working folder and the folders above it.
+- **Source:** Studies of agent instruction files; The maintainer's review of the third Nitpicker trial.
+- **Evidence:** Gao and Chen: agents read instruction files far more than any other doc, and READMEs and architecture docs took 6.5% and 4.0% of interactions, so a `GLOSSARY.md` nobody mentions may go unread. The maintainer on the sentence: "ok, understood".
+- **Transfer:** No study tests whether agents act on such a sentence.
+- **Eval:** `test/factory-docs-check.test.js`, "a file type named in the docs sentence has to exist somewhere below".
+- **Revisit if:** agents told this still do not open the typed files.
+
+### The check script covers named paths, pointer-only files and repeated lines
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Verify the result: `scripts/check-docs.js`.
+- **Source:** The maintainer's review of the third Nitpicker trial; Studies of agent instruction files.
+- **Evidence:** With the map gone, its shape, labels, order and reachability have nothing to check. What is left to check mechanically: that a doc an `AGENTS.md` names exists, that a lower `AGENTS.md` is not a bare pointer, and the risk Galster and others name, repeated or conflicting content between layered files, as identical lines of 40 characters or more between a file and the same type of file above it.
+- **Transfer:** Repeated meaning in different words is not caught, and neither is whether a link is one of the two needed kinds.
+- **Eval:** `test/factory-docs-check.test.js`, 7 tests.
+- **Revisit if:** the repeated-line check flags lines that are right to share.
 
 ### Every map line has one fixed shape
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "The line": ``- Read `<path>` when <trigger>.`` with an optional ``, section "<heading>",``; one existing file; the path is the only thing in backticks; always `when`; one sentence.
 - **Source:** The two reviews of the second Nitpicker trial; The maintainer's approval of the review changes.
 - **Evidence:** 12 of 34 lines in the reviewed map broke the pattern, and the blind run differed from it in path count per line, summaries and `before` against `when`.
@@ -67,7 +131,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### A map line can point at one section of a long file
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "The line": the section shape, with the heading's text written without its backticks; several lines per file, one per section.
 - **Source:** The two reviews of the second Nitpicker trial; The third Nitpicker trial.
 - **Evidence:** The first reviewer: `docs/internals.md` is 818 KB, `docs/usage.md` 658 KB and `engine/README.md` 247 KB, and "search it" was the only hint. In the third trial those three files got 17, 21 and 14 section lines.
@@ -87,7 +151,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### Five fixed group labels, in a fixed order, assigned by first match
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "The groups": `Before any change:`, `How it works:`, `Using it:`, `Releasing:`, `Parts below:`; always used; first-match order Parts below, Before any change, Releasing, Using it, otherwise How it works.
 - **Source:** The two reviews of the second Nitpicker trial; The maintainer's approval of the review changes.
 - **Evidence:** One of six labels matched between the trial and the blind run. The label set is the second reviewer's, approved by the maintainer. What `How it works:`, `Using it:` and `Releasing:` hold, and the first-match order, were written for this change and have no recorded source beyond it.
@@ -97,7 +161,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### Lines are sorted by path within a group
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "The groups": plain character order; lines for one file follow the order of its sections.
 - **Source:** The two reviews of the second Nitpicker trial.
 - **Evidence:** Order within groups differed between the two runs, and the first reviewer could not tell where a new line would go.
@@ -107,7 +171,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### The file starts with its title, then `## Map`
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "Where it sits".
 - **Source:** The two reviews of the second Nitpicker trial.
 - **Evidence:** The reviewed map had an introductory sentence before its first line, and "at the top" was undefined.
@@ -117,7 +181,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### A family of pages gets one line, for its index page
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "What gets a line": member pages get no lines; a doc is reached when a map line names it or a reached doc links to it; a family with no index is reported, not given an index during setup.
 - **Source:** The two reviews of the second Nitpicker trial; The third Nitpicker trial.
 - **Evidence:** The reviewed map mentioned the Java preset's 67 rule pages but not Kotlin's 31, Python's 20 or TypeScript's 17. In the third trial 76 root lines reach 230 of 234 files, with every rule page reached through its index.
@@ -137,7 +201,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### Existing docs are mapped on a first setup, not split or copied
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Adopted 2026-12-10. Since 2026-12-15 they are left as they are, with no map lines.
 - **Rule:** Place information by level, rule 5; Keep the decision log, "Do not copy a decision that another doc already records".
 - **Source:** The two reviews of the second Nitpicker trial.
 - **Evidence:** The second reviewer had to guess whether to split `CONTRIBUTING.md` into `CONTEXT.md` and `TESTING.md`. The reviewed decision log had copied two evaluations that existing docs already record.
@@ -147,7 +211,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### The root AGENTS.md carries a "Keeping this map current" section
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped, see "No map and no index" below.
 - **Rule:** Write the map, "Keeping it current": fixed text directly after the map, with a `Not mapped:` line for files that are not docs. Root only; lower maps do not repeat it.
 - **Source:** The two reviews of the second Nitpicker trial.
 - **Evidence:** The first reviewer's update test: nothing said where a new line goes, what order lines take, or what to do when a doc is deleted.
@@ -157,7 +221,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### A script checks the form
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); replaced by the smaller docs check below.
 - **Rule:** Verify the result: `scripts/check-doc-map.js` checks the title and map heading, every line's shape, labels and order, sort order, that each path and section exists, same-type links, and that every Markdown file is reached.
 - **Source:** The two reviews of the second Nitpicker trial.
 - **Evidence:** Both reviewers asked for a link check; the reviewed map failed the skill's own "every path resolves" check with a placeholder path, and nobody had run anything.
@@ -187,7 +251,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### The map sits at the top of each level's AGENTS.md
 
-- **Status:** Adopted 2026-12-09.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-09); the map was dropped.
 - **Rule:** Place information by level: the map opens `AGENTS.md`, one `Read <path> when <trigger>` line per doc at the level and per child level.
 - **Source:** Maintainer's request for doc entry points; The agents-file-writer skill before the split.
 - **Evidence:** The maintainer left the placement open ("depending on what you think is better"). Harnesses that load nested instruction files load `AGENTS.md`, so a map there is read without an extra hop; the old skill already required `Read <path> when <trigger>` pointers from the nearest loaded file.
@@ -217,7 +281,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### Each file type is a tree: general above, specific below, linked
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Adopted 2026-12-10. The trees stand; the links between them were rejected on 2026-12-15.
 - **Rule:** Place information by level, rules 1 and 5: an upper file holds what is general; a lower file of the same type holds only what is specific to its level; the upper file links to the lower ones.
 - **Source:** The maintainer's review of the Nitpicker trial.
 - **Evidence:** The maintainer: "we would have different file types of trees with also their own content. And in the bigger monorepo, they would be sort of linked in a way that makes it easier to figure out what's specific to the project and what's more general to the bigger folder."
@@ -247,7 +311,7 @@ Chat on 2026-12-10. Asked whether to apply the eight changes the reviews led to,
 
 ### No file that only points to one other file; maps link straight down
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Adopted 2026-12-10. The first half stands; the second half went with the map on 2026-12-15.
 - **Rule:** Place information by level, rule 5 and the paragraphs after the examples: a map line can point to a doc several directories down; a lower level gets its own `AGENTS.md` only when it has rules of its own or enough docs to crowd the parent's map.
 - **Source:** The Nitpicker trial.
 - **Evidence:** The first rule produced 17 `AGENTS.md` files on Nitpicker, 16 of them map-only, to reach 8 READMEs and 6 skill files; two READMEs under `languages/typescript/preset/` needed five. Under this rule the same docs are reached from one root file.

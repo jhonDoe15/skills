@@ -71,7 +71,7 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 
 ### Step 1 ends with an inventory of every Markdown file
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); they served the map, which was dropped.
 - **Rule:** Step 1: list every Markdown file at or below the level and note whether each is a separate doc, an index page, a member page or not a doc.
 - **Source:** The two reviews of the second Nitpicker trial (see the `project-doc-writing` record).
 - **Evidence:** The second reviewer had to choose whether `SKILL.md` files, the changelog, release notes and 136 per-rule pages count as docs.
@@ -81,7 +81,7 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 
 ### Step 4 is five ordered sub-steps
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); they served the map, which was dropped.
 - **Rule:** Step 4: title and heading, lines, groups and sort, the keeping-current section at the root, the line in the map above.
 - **Source:** The maintainer's approval of the review changes; The two reviews of the second Nitpicker trial.
 - **Evidence:** The maintainer asked for generation "guides by steps"; the old step said "grouped under short labels when the list is long enough", which two runs read differently.
@@ -98,3 +98,13 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** Applies to any repository with Node available.
 - **Eval:** `test/factory-doc-map.test.js`.
 - **Revisit if:** the script is unavailable where the skill runs.
+
+### Step 4 distils the core rules and adds only needed links
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Step 4: core rules, needed links, and at the root the sentence naming the file types. No list of the level's docs.
+- **Source:** The maintainer's review of the third Nitpicker trial (see the `project-doc-writing` record).
+- **Evidence:** The maintainer chose a hierarchy of files with links only where needed, and asked for the project's core rules in `AGENTS.md`.
+- **Transfer:** Step 6 still runs a script, now the smaller docs check.
+- **Eval:** `test/factory-docs-check.test.js`.
+- **Revisit if:** setups leave agents without docs they need.

@@ -33,9 +33,8 @@ _Avoid_: Client, buyer, account
 ## One glossary per level
 
 A repository with one context has one `GLOSSARY.md` at its root. A repository with several contexts
-gives each its own `GLOSSARY.md` in that context's directory, and each is listed in the map at the
-top of its level's `AGENTS.md`. The relationships between contexts are described in the parent
-level's `CONTEXT.md`.
+gives each its own `GLOSSARY.md` in that context's directory. The relationships between contexts
+are described in the `CONTEXT.md` of the level above them.
 
 Create a glossary when the first term at that level is resolved. When the topic could belong to
 more than one level, work out which from the code involved, and ask only if that leaves it unclear.

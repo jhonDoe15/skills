@@ -15,7 +15,7 @@ by agents, so it states the workflow itself and leaves agent-only rules to `AGEN
 
 How tests are organised goes in `TESTING.md`. Proving behaviour in the running app goes in
 `VERIFICATION.md`. Rules that only make sense for agents go in `AGENTS.md`. A child level states
-only what differs from its parent's `CONTRIBUTING.md` and links to the parent for the rest.
+only what differs from the `CONTRIBUTING.md` of the level above.
 
 ## Shape
 

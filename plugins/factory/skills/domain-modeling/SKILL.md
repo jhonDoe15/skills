@@ -10,11 +10,11 @@ Actively build and sharpen the project's domain model as you design. This is the
 ## File structure
 
 Each directory level that stands as a unit (the repository root, a service, a package) can have its
-own `GLOSSARY.md` and `DECISIONS.md`, linked from the map at the top of that level's `AGENTS.md`:
+own `GLOSSARY.md` and `DECISIONS.md`. Where a file sits says what it covers; nothing links them:
 
 ```
 /
-├── AGENTS.md            ← map: links the docs at and below this level
+├── AGENTS.md            ← core rules for the whole repository
 ├── GLOSSARY.md          ← terms used across the repository
 ├── DECISIONS.md         ← system-wide decisions
 └── src/
@@ -30,7 +30,7 @@ own `GLOSSARY.md` and `DECISIONS.md`, linked from the map at the top of that lev
 Terms and decisions stay in the root files while those are short. A part gets its own
 `GLOSSARY.md` or `DECISIONS.md` when it has enough of them, used only there, to earn a file. Create
 files lazily: a `GLOSSARY.md` when the first term at that level is resolved, a `DECISIONS.md` when the
-first decision there is recorded. Add each new file to its level's map.
+first decision there is recorded.
 
 ## During the session
 

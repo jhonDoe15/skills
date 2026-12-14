@@ -1,6 +1,6 @@
 ---
 name: project-doc-writing
-description: "Shared routine for writing a project's Markdown docs safely: evidence first, a keep/move/delete ledger, preflight and collision handling, the linked map between directory levels, the decision log, and verification. Loaded by name by the file skills (agents-md-writing, context-md-writing, glossary-md-writing, readme-writing) and by directory-setup; not selected for a user request."
+description: "Shared routine for writing a project's Markdown docs safely: evidence first, a keep/move/delete ledger, preflight and collision handling, the hierarchy of files across directory levels, links only where they are needed, the decision log, and verification. Loaded by name by the file skills (agents-md-writing, context-md-writing, glossary-md-writing, readme-writing) and by directory-setup; not selected for a user request."
 user-invocable: false
 ---
 
@@ -12,9 +12,10 @@ belongs, how to write without losing anything, and how to check the result.
 
 Two rules hold for every doc:
 
-- **The linked map.** Each file type forms a tree across directory levels, general above and
-  specific below, and every doc is reachable from a map at or above its level. See
-  [Place information by level](#place-information-by-level) and [Write the map](#write-the-map).
+- **The hierarchy.** Each file type forms a tree across directory levels, general above and
+  specific below. Nothing maps or lists the files, and a link is written only when it is needed.
+  See [Place information by level](#place-information-by-level) and
+  [Link only when needed](#link-only-when-needed).
 - **The decision log.** A decision that a later reader would question is recorded in that level's
   `DECISIONS.md`. See [Keep the decision log](#keep-the-decision-log).
 
@@ -26,7 +27,7 @@ If the request leaves the level or the file ambiguous, inspect the local context
 2. Bound the candidate levels to the narrowest evidenced service or component containing the
    current directory, the repository root, and, only when the current directory is the root,
    directly declared top-level services or components.
-3. For each candidate, check whether the file exists and what the level's map says about it.
+3. For each candidate, check whether the file exists.
 4. Stop when those candidates are classified. Save deeper exploration for Discover.
 
 Build a structured choice from those findings. Rank candidates by the narrowest level containing
@@ -41,7 +42,7 @@ when it does not. The loading skill may refine this for its file type.
 
 ## Run the flow
 
-1. **Discover.** Read the existing file, the level's map, the nearest maps above and below it, and
+1. **Discover.** Read the existing file, the files of the same type at the levels above and below, and
    the authoritative sources for the subject: configuration, source, history, and the user's own
    words. This phase is complete when the authorities, the current files and the evidence gaps are
    named.
@@ -49,7 +50,7 @@ when it does not. The loading skill may refine this for its file type.
    policy choices that belong to the user or maintainer. This phase is complete when no remaining
    question can be answered from available evidence.
 3. **Analyze.** Build the Keep/Move/Delete ledger and a manifest naming every file to add, modify,
-   move or delete, including map lines in the nearest map above and new decision-log entries. For a
+   move or delete, including new decision-log entries. For a
    fresh file, record that there is nothing to migrate. This phase is complete when every source
    item has a destination or a verified deletion reason and every planned write is in scope.
 4. **Preflight.** Resolve the worktree and repository boundary. Capture repository-wide status
@@ -63,7 +64,7 @@ when it does not. The loading skill may refine this for its file type.
    files do not block the run. This phase is complete when every planned path has a recoverability
    and ownership disposition.
 5. **Authorize exceptions.** The request authorizes ordinary in-scope writes to clean tracked paths
-   or previously nonexistent paths, including one line in the nearest map above. Ask one
+   or previously nonexistent paths. Ask one
    consolidated question before moving or deleting files, replacing a file's body with a pointer,
    writing through or replacing a symlink, making a destructive change without Git recovery, or
    expanding scope. This phase is complete when every exception is removed from the manifest or
@@ -76,7 +77,7 @@ when it does not. The loading skill may refine this for its file type.
    the partial state without claiming completion.
 7. **Verify.** Run the checks in [Verify the result](#verify-the-result).
 8. **Present.** Report the outcome, the file links or diff locations, the important migration
-   decisions, the validation, and the map of what changed. Keep full file contents on disk. Label
+   decisions, the validation, and the list of files changed. Keep full file contents on disk. Label
    a repository-relative diff as combined when it includes pre-existing changes, and give a
    run-relative diff for targets that were already dirty.
 
@@ -136,18 +137,19 @@ code does not make a level. A `docs/` folder is never a level: it belongs to the
 contains it.
 
 Each file type forms its own tree across the levels: the root `AGENTS.md` and each project's
-`AGENTS.md`, the root `GLOSSARY.md` and each project's `GLOSSARY.md`, and so on. A reader can then
-tell from where something is written whether it is general to the bigger folder or specific to one
-project.
+`AGENTS.md`, the root `GLOSSARY.md` and each project's `GLOSSARY.md`, and so on. A reader can tell
+from where something is written whether it is general to the bigger folder or specific to one
+project. That hierarchy is the whole structure. Nothing lists the files or links them to each
+other.
 
 1. **General above, specific below.** A file at an upper level holds what is true for everything
    under it. A file of the same type at a lower level holds only what is specific to that level:
    what it adds, and where it differs. It does not repeat the upper file.
-2. **Keep it where it is read, while it is short.** Content that is relevant to a level stays in
-   that level's own file, even when it is about one part below. Short content read in place costs
-   nothing; the same content in a separate file further down costs a pointer, a hop, and a file to
-   keep in sync. So a lower level gets its own file of a type when it has enough of its own to
-   say, not because the type exists above.
+2. **A file exists only when there is something real to put in it.** A level gets a file of a type
+   when it has enough of its own to say, not because the type exists above or because a template
+   has a slot for it. Short content that is relevant to a level stays in that level's own
+   `AGENTS.md`, even when it is about one part below: read in place it costs nothing, and in a
+   separate file it costs a hop and a file to keep in sync.
 3. **Splitting is a judgment, not a limit.** There is no hard length at which content must move
    and no minimum a file must reach. Ask whether a reader of this level would skim past the
    section because it is not about them, and whether the people it is about would look for it
@@ -155,149 +157,46 @@ project.
    lines, is worth a second look, and so is an `AGENTS.md` approaching 200 lines, because it loads
    for every reader of the level. When something moves, move the content with the narrowest scope
    first.
-4. **State each fact once.** When content moves out or down, the upper file keeps a link to it
-   and nothing else about it.
-5. **Leave existing docs alone on a first setup.** When a level gets its map for the first time,
-   map the docs that already exist. Do not split them, move their sections, or copy what they say
-   into a new file. Where an existing doc is long, point the map line at the section that the
-   trigger needs. Restructuring an existing doc is a separate change that its maintainer asks for.
+4. **State each fact once.** When content moves out or down, it is written in the new place only.
+5. **Leave existing docs alone on a first setup.** When a level gets its docs for the first time,
+   the docs that already exist stay as they are. Do not split them, move their sections, or copy
+   what they say into a new file. Restructuring an existing doc is a separate change that its
+   maintainer asks for.
 
-A lower level gets its own `AGENTS.md` when it has rules of its own, or enough docs that listing
-them above would crowd the upper map. A directory whose only doc is a README is linked directly
-from the nearest map above it. Do not create a file that holds nothing but a pointer to one other
-file.
+A lower level gets its own `AGENTS.md` when it has rules of its own. Do not create a file that
+holds nothing but a pointer to another file.
 
-## Write the map
+## Link only when needed
 
-The map's form is fixed, so that two runs on the same repository write the same map and a script
-can check it. Judgment goes into which docs deserve to exist and how each trigger is worded.
-Everything else follows the rules below.
+There is no map and no index of the docs. A list of what exists costs every reader of `AGENTS.md`
+some attention and goes stale when a doc moves, and it does not earn that cost: agents find files
+by looking in the folder they are working in and by searching, and they rarely follow a link from
+one doc to another.
 
-### Where it sits
+Write a link in exactly two cases:
 
-`AGENTS.md` starts with a `#` title: the directory's name, or the repository's name at the root.
-An existing title stays as it is. `## Map` comes directly after the title, with nothing between
-them. The level's own rules follow under later headings.
+- **A rule depends on a doc.** The instruction cannot be followed without it, as in "Before adding
+  or loosening a rule, read `docs/mindset.md`." The link is part of the instruction.
+- **A doc must be read and would not be opened unprompted.** Agents load `AGENTS.md`
+  automatically and read little else unless they are told to or the task leads them there. When a
+  doc such as `CONTRIBUTING.md` has to be read before work starts, `AGENTS.md` says so.
 
-### The line
+Do not write a link only to record that a file exists, and do not list a doc's sections.
 
-Every map line has exactly one of these two shapes:
+A link sits in the sentence that needs it, as a path in backticks, relative to the file it is
+written in. When the doc it names is moved or deleted, change that sentence in the same run.
 
-```md
-- Read `<path>` when <trigger>.
-- Read `<path>`, section "<heading>", when <trigger>.
-```
+### Name the file types once
 
-- `<path>` is one existing file, written relative to this `AGENTS.md`. It is never a directory,
-  a pattern or a placeholder.
-- The path is the only thing in backticks.
-- The word is always `when`. The line is one sentence, with no summary of the file after it.
-- Use the section shape when the file is long and the trigger needs only part of it. `<heading>`
-  is the text of a heading in that file, without its backticks. A file can have several lines, one
-  per section.
-
-A Markdown link is a pointer, not an import. Agents follow a line only when its trigger matches
-what they are doing, so word the trigger as the task or decision that should send them there.
-
-### What gets a line
-
-- Each separate doc at this level, including the docs in its `docs/` folder.
-- Each doc in a directory below, unless that directory or one above it has its own `AGENTS.md`.
-  In that case this map links that `AGENTS.md` only, and the lower map links the rest.
-- A family of pages gets one line, for its index page: the page that links the others. Member
-  pages never get lines. When a family has no index page, give it no lines and report it as
-  unreached. Do not write an index page during a setup.
-- `AGENTS.md` itself gets no line in its own map.
-
-A doc is reached when a map line names it, or when a reached doc links to it with a Markdown
-link. Every Markdown file in the repository should be reached, apart from the patterns the root
-`AGENTS.md` lists as not mapped.
-
-### The groups
-
-Lines sit under these labels, in this order. Use every label that has a line and omit the others.
-Use labels even when the map is short. A label is a plain line that ends with a colon.
-
-| Label | Holds |
-| --- | --- |
-| `Before any change:` | This level's `CONTRIBUTING.md`, `TESTING.md`, `VERIFICATION.md`, `TAXONOMY.md`, `GLOSSARY.md` and `DECISIONS.md`, and any doc that one of them tells contributors to read before changing something |
-| `How it works:` | Docs for people changing this level: `CONTEXT.md`, internals, design notes, evaluations and proposals |
-| `Using it:` | Docs for people using what this level produces: `README.md`, usage, configuration, setup, troubleshooting and examples |
-| `Releasing:` | Docs about cutting, versioning or announcing a release, including a changelog |
-| `Parts below:` | Every line whose path is in a subdirectory other than `docs/` |
-
-Assign each line to the first group that fits, testing them in this order: `Parts below:`,
-`Before any change:`, `Releasing:`, `Using it:`, and otherwise `How it works:`.
-
-Within a group, sort the lines by path in plain character order, which puts uppercase before
-lowercase. Lines for the same file follow the order of their sections in that file.
-
-### Same-type links
-
-An upper file that has more specific files of the same type below it links to them directly under
-its title, in this shape:
+So that an agent knows the hierarchy is there, the root `AGENTS.md` carries one sentence that
+names the file types this repository uses. No lower file repeats it.
 
 ```md
-# Testing
-
-More specific:
-
-- `services/billing/TESTING.md` for billing.
+Each folder may have its own `AGENTS.md`, `CONTEXT.md`, `GLOSSARY.md` and `TESTING.md`. Read the ones in the folder you are working in and in the folders above it.
 ```
 
-Each line names one lower file of the same type and the level it is for.
-
-### Keeping it current
-
-Directly after the map in the root `AGENTS.md`, write this section, so that the rules travel with
-the tree and a later agent can update the map without this skill. Lower maps follow it and do not
-repeat it. List under "Not mapped" the patterns for Markdown files that are not docs, such as
-release notes under `.github/` or test fixtures, and leave that line out when there are none.
-
-```md
-## Keeping this map current
-
-- Every map line is ``- Read `<path>` when <trigger>.`` It names one existing file and can add ``, section "<heading>",`` after the path.
-- The groups come in this order: Before any change, How it works, Using it, Releasing, Parts below. Any line whose path is in a subdirectory other than `docs/` goes under Parts below.
-- Lines in a group are sorted by path. Lines for one file follow the order of its sections.
-- When a doc is added, add its line. When a doc is moved or deleted, change or remove its line.
-- A family of pages gets one line, for its index page. The index page links its member pages.
-- Not mapped: `.github/**`.
-```
-
-### A whole map
-
-```md
-# acme
-
-## Map
-
-Before any change:
-
-- Read `CONTRIBUTING.md` when making any change here.
-- Read `DECISIONS.md` when something looks wrong on purpose.
-
-How it works:
-
-- Read `docs/internals.md`, section "Ingest pipeline", when changing how events are ingested.
-- Read `docs/internals.md`, section "Storage format", when changing what is written to disk.
-
-Using it:
-
-- Read `README.md` when you need what acme does for its users.
-
-Parts below:
-
-- Read `services/billing/AGENTS.md` when working on billing.
-- Read `tools/bench/README.md` when changing the benchmark harness.
-
-## Keeping this map current
-
-...
-```
-
-When a doc is created, moved or deleted, update the nearest map above it, and the same-type link
-in the upper file if there is one, in the same run.
+Name only the types that exist somewhere in the repository, and update the sentence when a type
+is first used or last removed.
 
 ## Keep the decision log
 
@@ -311,7 +210,7 @@ someone is likely to propose it again. A doc-writing run records its own such de
 example why a doc was left out. Write each entry so that it reads the same a year later: state
 the decision and its reason, and leave out the run that produced it.
 
-Do not copy a decision that another doc already records. Map that doc instead, so the decision
+Do not copy a decision that another doc already records. Leave it where it is, so the decision
 stays in one place.
 
 A decision is placed like any other content: in the log of the level whose readers need it. The
@@ -321,15 +220,16 @@ file is created with its first entry.
 
 Before reporting completion:
 
-- Re-read the changed files in the order a reader reaches them, starting from the map above them.
+- Re-read the changed files in the order a reader reaches them: the upper level's file of the
+  same type first, then this one.
 - Account for every moved or deleted fact against the ledger.
-- Run the map check from the repository root: `node scripts/check-doc-map.js <repository root>`,
-  where the script is in this skill's folder. It checks the title and map heading, every line's
-  shape, the labels and their order, the sort order, that each path and section exists, and that
-  every Markdown file is reached. Fix what it reports, or report why a finding stands.
+- Run the docs check from the repository root: `node scripts/check-docs.js <repository root>`,
+  where the script is in this skill's folder. It checks that every path an `AGENTS.md` names
+  exists, and that no file repeats lines from the file of the same type at a level above it. Fix
+  what it reports, or report why a finding stands.
 - Look again at placement: a section of `AGENTS.md` that most readers of the level would skim
-  past, a lower file that repeats its upper file, and any file that only points to one other
-  file.
+  past, a lower file that repeats its upper file, a file that only points to another file, and
+  any link that neither of the two cases calls for.
 - Check for the same fact stated in two places, stale names, and contradictions with the levels
   above.
 - Run the checks the loading skill names for its file type.

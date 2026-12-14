@@ -26,6 +26,10 @@ Write what a reader cannot cheaply get from the code, at this level only:
 - **What changes risk here.** Scale, maturity, compatibility promises or operational facts that
   make some changes more dangerous than they look.
 
+Leave out listings of directories and files. An agent finds those by searching, and a description
+of the structure does not get it to the right file any sooner. Write what searching cannot show:
+why the parts are divided as they are, and what must stay true across them.
+
 ## What goes elsewhere
 
 | Content | Where it goes |

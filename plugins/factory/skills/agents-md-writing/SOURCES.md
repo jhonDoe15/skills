@@ -122,10 +122,30 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 
 ### The map's form is taken from project-doc-writing
 
-- **Status:** Adopted 2026-12-10.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-10); the map was dropped.
 - **Rule:** What the file is: "opens with its title and the level's map, in the fixed form"; Loads and pointers: "a map line in the fixed shape".
 - **Source:** The two reviews of the second Nitpicker trial (see the `project-doc-writing` record).
 - **Evidence:** The form is defined once, in the shared routine, so this skill only points to it.
 - **Transfer:** Wording only.
 - **Eval:** `test/factory-doc-map.test.js`.
 - **Revisit if:** never.
+
+### AGENTS.md opens with the level's core rules, distilled
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Core rules, distilled: the handful of values and rules that most change what an agent does, a line each, from evidence, with detail left in the owning doc; five to ten lines as a rough feel.
+- **Source:** The maintainer's review of the third Nitpicker trial and the studies read on 2026-12-15 (see the `project-doc-writing` record).
+- **Evidence:** The maintainer: "maybe we should have the core values or rules of the project there, distil it down pretty generally but concisely with more details in the different files". Gloaguen and others: agents follow what the file says. Gao and Chen: agents read instruction files far more than other docs.
+- **Transfer:** A distilled line repeats, in one sentence, something its owning doc says at length. That goes against the same study's advice to include only what the repository does not already say, and against this plugin's state-each-fact-once rule. It is kept as the one deliberate exception, because the owning docs are seldom opened unprompted.
+- **Eval:** None yet.
+- **Revisit if:** distilled lines drift from their owning docs, or a test shows they add cost without changing behaviour.
+
+### AGENTS.md holds no map of the other docs
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** What the file is; Loads and links.
+- **Source:** The `project-doc-writing` record, "No map and no index".
+- **Evidence:** See that entry.
+- **Transfer:** Links follow the two cases in `project-doc-writing`.
+- **Eval:** `test/factory-docs-check.test.js`.
+- **Revisit if:** see that entry.

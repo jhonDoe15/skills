@@ -492,7 +492,7 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 
 #### README joins the level's map
 
-- **Status:** Adopted 2026-12-09.
+- **Status:** Rejected 2026-12-15 (adopted 2026-12-09); the map was dropped, and the section was removed.
 - **Rule:** New section "Link it into the level's map"; Routing names the new file skills.
 - **Source:** Maintainer's request for doc entry points.
 - **Evidence:** The maintainer listed README.md among the files with entry points; this skill already is one, with its own research.

@@ -35,7 +35,7 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 
 ### One glossary per level; the AGENTS.md map replaces GLOSSARY-MAP.md
 
-- **Status:** Adopted 2026-12-09.
+- **Status:** Adopted 2026-12-09. Since 2026-12-15 nothing replaces `GLOSSARY-MAP.md`: there is no map, and where a glossary sits says what it covers.
 - **Rule:** Where a term lives; GLOSSARY-FORMAT.md "One glossary per level".
 - **Source:** Maintainer's request for doc entry points.
 - **Evidence:** Upstream lists contexts in a separate `GLOSSARY-MAP.md`. The linked-map rule already lists each level's docs, and relationships between contexts fit the parent's `CONTEXT.md`.

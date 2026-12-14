@@ -38,3 +38,13 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** The maintainer has not yet said what he means by CONTEXT.md beyond its name.
 - **Eval:** None yet.
 - **Revisit if:** the maintainer defines CONTEXT.md differently.
+
+### No listings of directories and files
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** What belongs, last paragraph: leave out listings; write what searching cannot show.
+- **Source:** Gloaguen and others, "Evaluating AGENTS.md" (see the `project-doc-writing` record).
+- **Evidence:** Overviews of the codebase in a context file did not reduce the steps before an agent first touched a relevant file; four of twelve developer-written files had one that listed directories.
+- **Transfer:** The study tested overviews inside the always-loaded file, not a `CONTEXT.md` read on demand, so this is the nearest evidence and not a direct test.
+- **Eval:** None.
+- **Revisit if:** a test shows a structural listing in `CONTEXT.md` helps agents on this kind of repository.
