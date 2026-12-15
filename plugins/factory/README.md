@@ -52,10 +52,16 @@ The copies differ from their upstreams in four ways:
 - Steps with consequences ask for a named approval instead of needing a typed command, as the Fable 5.2 prompting guide recommends.
 - Borrowed skills lose references to tools this plugin does not ship (Cursor paths, pstack's orchestrator, arena, unslop), and their absolute rules state the reason behind them.
 
+## Tests and evals
+
+- **Structure, on every test run.** `test/factory-plugin.test.js` checks every skill in the plugin: its name matches its folder, its description says when to use it, it has a decision record, its links resolve, and every skill it loads exists. `test/factory-docs-check.test.js` covers the docs check script.
+- **Outcome, run by hand.** [evals/doc-hierarchy](evals/doc-hierarchy/README.md) runs agents on a fixture and scores the result with scripts.
+- **Missing.** The plugin's copies of the skills carry none of the trigger, outcome and role evals that 23 of the originals have under `skills/`, and the 19 skills that are new to the plugin have none anywhere. See "Not done yet".
+
 ## Not done yet
 
 - **Trigger evals.** The canonical skills' evals were not copied. The plugin needs one trigger eval across all its skills, with near-miss requests for the pairs most likely to compete: how and incident-investigation, how and why, the three review skills, grill-with-docs and to-spec, the three learning skills, and to-humans and agent-writing.
 - **Hidden helpers.** Check that the model does not pick a skill marked `user-invocable: false` for unrelated requests in Claude Code.
 - **File definitions.** What `CONTEXT.md`, `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md` and `VERIFICATION.md` hold is a first draft with no recorded source. The root AGENTS.md of this repository still describes `CONTEXT.md` and `docs/adr/` the old way.
-- **The hierarchy in practice.** The first three trials on Nitpicker built a map, which grew to 76 lines and was dropped after review. The current result is on that repository's `docs-map-trial` branch. Still open: no test shows that agents find `GLOSSARY.md` or `CONTEXT.md` when only told such files may exist, no fresh agent has worked from the result, and it has not been tried on a monorepo, where the general-above, specific-below trees matter most.
+- **The hierarchy in practice.** The first three trials on Nitpicker built a map, which grew to 76 lines and was dropped after review. The current result is on that repository's `docs-map-trial` branch. A first experiment, in [evals/doc-hierarchy](evals/doc-hierarchy/README.md), compared one root `AGENTS.md` with one per package on a six-package fixture: both got every rule followed, and with no docs agents followed 32% of the rules only the docs state. Still open: the same comparison on a repository large enough for a flat file to run to hundreds of lines, and whether agents open `GLOSSARY.md` or `CONTEXT.md` when only told such files may exist.
 - **Nitpicker.** Implement and Take Ticket do not run Nitpicker or load its language skills yet.

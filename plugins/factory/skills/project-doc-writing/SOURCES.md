@@ -369,3 +369,13 @@ Each was read through a fetch tool that summarises the page, so the figures are 
 - **Eval:** None yet.
 - **Revisit if:** the short section and the detailed rules drift apart.
 
+### The hierarchy was compared with one flat file, and neither won
+
+- **Status:** Adopted 2026-12-15 (the hierarchy stays; the claim that it improves results is not made).
+- **Rule:** Place information by level.
+- **Source:** The experiment in `plugins/factory/evals/doc-hierarchy`, run 2026-12-15 at the maintainer's request to "test it on some task objectively", with "multiple tiers ... sonnet throiugh fable with low, and medium".
+- **Evidence:** 360 runs of Claude Code 2.1.347 on a six-package fixture: three setups, four tasks, Sonnet 5.5, Opus 5.5 and Fable 5.2 at low and medium effort, five repeats. Rules only the docs state were followed in 32% of cases with no docs, 100% with one root file and 100% with one file per package. Cost and time did not differ. The hierarchy took 0.4 more turns per run. Rules visible in the code were followed 99% of the time with no docs.
+- **Transfer:** The flat file was 64 lines. Nothing here says what happens when it is several hundred, which is the case the hierarchy is for. One harness, which loads a nested `AGENTS.md` by itself.
+- **Eval:** `node run.js` in that folder.
+- **Revisit if:** the same comparison on a large repository shows a difference in either direction.
+
