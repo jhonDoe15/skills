@@ -18,9 +18,13 @@ wins for its README deliverable.
 
 Select another outcome for:
 
-- agent-facing guidance (`AGENTS.md`, `CLAUDE.md`): `agents-file-writer`;
-- reference documentation pages, changelogs, release notes, and contributor guides. No suite
-  outcome owns these; handle them as ordinary requested work.
+- agent-facing guidance (`AGENTS.md`, `CLAUDE.md`): `agents-md-writing`;
+- what a level is and how it fits together (`CONTEXT.md`): `context-md-writing`;
+- term definitions (`GLOSSARY.md`): `glossary-md-writing`;
+- a whole level's doc set, including `CONTRIBUTING.md`, `TESTING.md`, `VERIFICATION.md` and
+  `TAXONOMY.md`: `directory-setup`;
+- reference documentation pages, changelogs, and release notes. No skill here owns these;
+  handle them as ordinary requested work.
 
 Before choosing a branch, name the target file. When more than one README could be meant (a
 monorepo package, a profile or organization README), ask which one.

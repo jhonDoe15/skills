@@ -45,7 +45,7 @@ Guidance: no change
 Reason: <one sentence>
 ```
 
-Continue the finishing flow without loading or invoking `agents-file-writer`.
+Continue the finishing flow without loading or invoking `agents-md-writing`.
 
 ## Build the change-context packet
 
@@ -73,7 +73,7 @@ Give the worker the complete packet and this mandate:
 1. Verify the candidate against repository authority; dispatch alone does not prove guidance must
    change.
 2. If no durable gap exists, return the two-line no-change result and make no edits.
-3. If a durable gap exists, invoke the required sub-skill `agents-file-writer` in **Improve** mode
+3. If a durable gap exists, invoke the required sub-skill `agents-md-writing` in **Improve** mode
    and follow its complete workflow. That skill owns file discovery, hierarchy, in-place edits,
    reference pointers, verification, and the artifact map.
 4. Preserve the index and unrelated worktree changes. Leave staging, committing, pushing,
@@ -84,7 +84,7 @@ Give the worker the complete packet and this mandate:
 The worker must improve durable guidance, not copy the feature summary into an agent file.
 
 If isolated subagents are unavailable, run only the significance test inline first. Load
-`agents-file-writer` inline only after it passes, then follow that skill in Improve mode.
+`agents-md-writing` inline only after it passes, then follow that skill in Improve mode.
 
 ## Resume the finishing flow
 
