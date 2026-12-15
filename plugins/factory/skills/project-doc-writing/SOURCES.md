@@ -358,3 +358,14 @@ Each was read through a fetch tool that summarises the page, so the figures are 
 - **Transfer:** Applies to every decision log this plugin writes.
 - **Eval:** None yet.
 - **Revisit if:** titles grow too long to scan.
+
+### The style is stated in one short section
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** The doc style in short: six lines that the rest of the skill serves.
+- **Source:** The maintainer, chat on 2026-12-15.
+- **Evidence:** After the no-map rework he wrote: "agreed on the direction and style, we should rememebr or to describe such a style". The style had been reached over five rounds and was spread across three sections, so a case the rules did not cover had nothing to be decided by.
+- **Transfer:** None.
+- **Eval:** None yet.
+- **Revisit if:** the short section and the detailed rules drift apart.
+

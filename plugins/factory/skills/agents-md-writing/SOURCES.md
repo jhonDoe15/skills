@@ -133,7 +133,7 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 ### AGENTS.md opens with the level's core rules, distilled
 
 - **Status:** Adopted 2026-12-15.
-- **Rule:** Core rules, distilled: the handful of values and rules that most change what an agent does, a line each, from evidence, with detail left in the owning doc; five to ten lines as a rough feel.
+- **Rule:** Core rules, distilled: the handful of values and rules that most change what an agent does, a line each, from evidence, with detail left in the owning doc. No count is fixed (the first version said five to ten lines as a rough feel; the maintainer on 2026-12-15: "I dont think a specific number should be adhered to").
 - **Source:** The maintainer's review of the third Nitpicker trial and the studies read on 2026-12-15 (see the `project-doc-writing` record).
 - **Evidence:** The maintainer: "maybe we should have the core values or rules of the project there, distil it down pretty generally but concisely with more details in the different files". Gloaguen and others: agents follow what the file says. Gao and Chen: agents read instruction files far more than other docs.
 - **Transfer:** A distilled line repeats, in one sentence, something its owning doc says at length. That goes against the same study's advice to include only what the repository does not already say, and against this plugin's state-each-fact-once rule. It is kept as the one deliberate exception, because the owning docs are seldom opened unprompted.
@@ -149,3 +149,14 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** Links follow the two cases in `project-doc-writing`.
 - **Eval:** `test/factory-docs-check.test.js`.
 - **Revisit if:** see that entry.
+
+### The core rules say where work is tracked
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Core rules, distilled: one line names the place work is tracked when the project has one, and names the work tracking doc when tickets have a structure to follow.
+- **Source:** The maintainer's review of the fourth Nitpicker trial, chat on 2026-12-15.
+- **Evidence:** The maintainer: the file "should probably also say something of the fact we keep issues in github issues rather then otherplaces to be clear and maybe have a file detailing the mechanics of how our tickets are build, what labels and etc.. we have for that". Nitpicker has 175 labels, most of them in seven prefixed families, and parent issues that list their children; none of that is visible from the code.
+- **Transfer:** Stated for GitHub Issues; the rule names no tracker.
+- **Eval:** None yet.
+- **Revisit if:** agents still file or look for work in the wrong place with the line present.
+

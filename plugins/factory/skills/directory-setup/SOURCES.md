@@ -108,3 +108,24 @@ Asked which files, he listed AGENTS.md, CONTEXT.md, GLOSSARY.md, README.md, TAXO
 - **Transfer:** Step 6 still runs a script, now the smaller docs check.
 - **Eval:** `test/factory-docs-check.test.js`.
 - **Revisit if:** setups leave agents without docs they need.
+
+### REVIEW.md is a file this skill can write
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Step 2 table and `cards/review.md`: review-only instructions, at the root and optionally in a subdirectory.
+- **Source:** Claude Code's "Customize Code Review" page, https://code.claude.com/docs/en/code-review-customize.md, read 2026-12-15; the maintainer, chat on 2026-12-15.
+- **Evidence:** The maintainer: "anthropic promoting a review.md file so thats gonna be popu;ar and we should assume its an option to keep". The page: `REVIEW.md` is "instructions for reviews alone"; a subdirectory file adds checks "on top of the root file" when the default branch is protected; files in or below folders named for tests, examples, generated or third-party code are skipped; "leave general project context in `CLAUDE.md`". The product's changelog entry for it is dated 2026-11-30.
+- **Transfer:** The page describes Claude Code's review only. Other review tools may not read the file. The limits in the card are the product's and will change, so the card tells the writer to check the page.
+- **Eval:** None yet.
+- **Revisit if:** the product changes where the file is read from, or another harness reads a different file.
+
+### A card for the work tracking doc
+
+- **Status:** Adopted 2026-12-15.
+- **Rule:** Step 2 table and `cards/work-tracking.md`: one doc per repository that describes ticket kinds, label families and what a ticket must contain, written from the tracker itself.
+- **Source:** The maintainer's review of the fourth Nitpicker trial, chat on 2026-12-15; Nitpicker's labels and issues, read through the GitHub API on 2026-12-15.
+- **Evidence:** See "The core rules say where work is tracked" in the `agents-md-writing` record. The card says to describe families and not every label because Nitpicker's 175 labels include 114 `batch:` labels that change as batches open and close.
+- **Transfer:** It is not a file type in the hierarchy: ticket mechanics belong to the whole repository, so there is one doc, reached by a needed link.
+- **Eval:** None yet.
+- **Revisit if:** a monorepo's projects track work differently from each other.
+

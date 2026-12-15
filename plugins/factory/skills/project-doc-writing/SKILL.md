@@ -128,6 +128,21 @@ Every deletion needs one of these: the same meaning remains in a named file; an 
 source proves it stale or wrong; the repository exposes it directly with no hidden gotcha; or the
 user approved dropping it. Completeness matters more than a line target.
 
+## The doc style in short
+
+Every rule below serves one style. When a case is not covered, decide by it.
+
+- **A hierarchy of typed files and nothing else.** Each file type has one job. A file sits at the
+  level it is about, general above and specific below. There is no map and no index.
+- **`AGENTS.md` opens with the core rules.** A line each, stated generally, with the detail in the
+  doc that owns it.
+- **Links only where they are needed.** A rule that cannot be followed without a doc names it, and
+  a doc that must be read is named. Nothing is linked only to record that it exists.
+- **One sentence names the file types,** in the root `AGENTS.md`.
+- **Judgment, not limits.** No file is required, and no length or count is fixed. A file exists
+  when the level has something real to say in it.
+- **Each fact once,** apart from the distilled line in `AGENTS.md`.
+
 ## Place information by level
 
 A level is the repository root, or a directory below it that has its own build or package manifest
@@ -137,7 +152,9 @@ code does not make a level. A `docs/` folder is never a level: it belongs to the
 contains it.
 
 Each file type forms its own tree across the levels: the root `AGENTS.md` and each project's
-`AGENTS.md`, the root `GLOSSARY.md` and each project's `GLOSSARY.md`, and so on. A reader can tell
+`AGENTS.md`, the root `GLOSSARY.md` and each project's `GLOSSARY.md`, and so on. `REVIEW.md` is one
+of the types: Claude Code's code review reads the root file and adds a subdirectory's file for
+changes under it. A reader can tell
 from where something is written whether it is general to the bigger folder or specific to one
 project. That hierarchy is the whole structure. Nothing lists the files or links them to each
 other.

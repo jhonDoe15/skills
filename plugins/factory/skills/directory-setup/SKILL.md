@@ -45,6 +45,8 @@ of the files below would hold, leave that file out. Do not split the existing do
 | `CONTRIBUTING.md` | Making a change here has steps or conventions beyond the level above | this skill, [cards/contributing.md](cards/contributing.md) |
 | `TESTING.md` | Tests here are organised or run in a way discovery gets wrong | this skill, [cards/testing.md](cards/testing.md) |
 | `VERIFICATION.md` | Proving a change works here takes more than running the tests | this skill, [cards/verification.md](cards/verification.md) |
+| `REVIEW.md` | Code review here should flag, skip or weigh something differently from the default | this skill, [cards/review.md](cards/review.md) |
+| A work tracking doc, such as `docs/issues.md` | Tickets here have labels, parent and child issues or fields that a newcomer would get wrong | this skill, [cards/work-tracking.md](cards/work-tracking.md) |
 | `DECISIONS.md` | A decision at this level would be questioned or undone without its reason, and no existing doc records it | this skill, the format in `project-doc-writing` |
 
 Most levels need two or three of these, and many need none. When a level above already covers

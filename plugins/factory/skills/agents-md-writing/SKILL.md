@@ -42,7 +42,14 @@ examples.
   stated.
 - Keep to what an agent would otherwise get wrong. A rule that any careful contributor follows
   unprompted needs no line.
-- As a rough feel, five to ten lines. A longer list is no longer a distillation.
+- There is no number to reach or to stay under. Stop when the next line would be one an agent
+  already gets right, or one that matters in only one part of the project, which belongs in that
+  part's file.
+- Say where work is tracked when the project has one place for it, as in "Work is tracked in
+  GitHub Issues and nowhere else." An agent that does not know this files notes in the wrong
+  place or misses the ticket that already exists. When tickets have a structure an agent must
+  follow, such as labels, parent and child issues or required fields, that structure goes in its
+  own doc and the line names it. `directory-setup` has a card for that doc.
 - When acting on a rule needs its detail, name the owning doc in the same line. When the line is
   enough, add no link. `project-doc-writing` gives the two cases under "Link only when needed".
 - A distilled line says in one sentence what its owning doc says at length. That is the one place

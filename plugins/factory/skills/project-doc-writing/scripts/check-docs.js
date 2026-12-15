@@ -20,6 +20,7 @@ const TYPED_FILES = new Set([
   'CONTRIBUTING.md',
   'DECISIONS.md',
   'GLOSSARY.md',
+  'REVIEW.md',
   'TAXONOMY.md',
   'TESTING.md',
   'VERIFICATION.md',

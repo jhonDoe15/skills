@@ -26,7 +26,7 @@ Throughout: to-humans, agent-writing and writing-foundation for writing, take-it
 
 ## Project docs
 
-Every directory level that stands as a unit (the repository root, a service, a package) can carry its own docs. Two rules tie them together:
+Every directory level that stands as a unit (the repository root, a service, a package) can carry its own docs. The style in one line: a hierarchy of typed files, core rules at the top of `AGENTS.md`, links only where they are needed, and judgment in place of fixed lengths or counts. Three rules tie the docs together:
 
 - **A hierarchy of files, and no map.** Each file type forms its own tree across levels: an upper file holds what is general to the bigger folder, and a lower file of the same type holds only what is specific to its project. Where a file sits says what it covers. Nothing lists the docs or links them to each other. A link is written only when it is needed: when a rule cannot be followed without a doc, or when a doc must be read and an agent would not open it unprompted. The root `AGENTS.md` carries one sentence naming the file types the repository uses.
 - **Core rules in `AGENTS.md`.** `AGENTS.md` is the one doc an agent is sure to read, so it opens with the level's core values and rules, distilled to a line each. The detail stays in the doc that owns it.
@@ -34,7 +34,7 @@ Every directory level that stands as a unit (the repository root, a service, a p
 
 | Skill | Writes |
 | --- | --- |
-| directory-setup | A whole level: decides which docs it needs, calls the skills below, distils the level's core rules into `AGENTS.md`, and starts `DECISIONS.md`. Also writes `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md` and `VERIFICATION.md` from short cards. |
+| directory-setup | A whole level: decides which docs it needs, calls the skills below, distils the level's core rules into `AGENTS.md`, and starts `DECISIONS.md`. Also writes `TAXONOMY.md`, `CONTRIBUTING.md`, `TESTING.md`, `VERIFICATION.md`, `REVIEW.md` (instructions for code review alone) and a work tracking doc (how tickets are built) from short cards. |
 | agents-md-writing | `AGENTS.md` and `CLAUDE.md` pointers: the level's core rules, and the few links an agent needs |
 | context-md-writing | `CONTEXT.md`: what the level is and how it fits together |
 | glossary-md-writing | `GLOSSARY.md`: the level's terms |
