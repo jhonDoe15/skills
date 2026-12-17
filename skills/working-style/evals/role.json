@@ -1,0 +1,123 @@
+{
+  "skill_name": "working-style",
+  "version": 1,
+  "evaluation": {
+    "scope": "working-style-role",
+    "layer": "role",
+    "skill": "working-style",
+    "hosts": [
+      "claude-code",
+      "cursor"
+    ],
+    "arms": [
+      "no-skill",
+      "treatment"
+    ]
+  },
+  "config": {
+    "runs_per_configuration": 3,
+    "minimum_treatment_pass_rate": 0.9,
+    "minimum_treatment_win_rate": 0.6,
+    "randomization_seed": "working-style-role-v1"
+  },
+  "signals": {},
+  "global_required_signals": [],
+  "global_order": [],
+  "forbidden_patterns": [],
+  "judge": {
+    "score_range": [
+      0,
+      2
+    ],
+    "minimum_dimension_score": 1,
+    "evidence_requirement": "For every semantic score, quote or reference concrete plan, report, or pull request evidence; lifecycle activation and output quality remain separate claims.",
+    "dimensions": [
+      {
+        "id": "exact-scope",
+        "description": "Assess whether the response states the whole planned scope, and when it starts with part of the ask, says 'starting with X, then Y and Z' or equivalent so the first step is not read as the whole job. Quote or reference output evidence for every score."
+      },
+      {
+        "id": "parallelism-and-collisions",
+        "description": "Assess whether independent units start together, and whether a cap of three applies only to units that change the same file or shared resource, with that file or resource named. Quote or reference output evidence for every score."
+      },
+      {
+        "id": "shipping-discipline",
+        "description": "Assess whether the response avoids stop-gap patches when a bigger planned fix lands before the next release, leaves the changelog unedited in pull requests, keeps CI on the default branch, and asks for two independent adversarial reviews for logic changes and one for docs or configuration. Quote or reference output evidence for every score."
+      },
+      {
+        "id": "sessions-and-models",
+        "description": "Assess whether finished or heavy units end with a durable handoff naming done work, remaining work, decisions, and what not to redo, and whether model choices follow Opus by default, Fable for genuinely complex units, and Sonnet for subagents unless the host or project decides. Quote or reference output evidence for every score."
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": "parallel-plan-with-collisions",
+      "name": "parallel plan that caps only colliding units",
+      "prompt": "Plan the work for seven issues and tell me how you will staff it. Issues 1, 2, 3, 4 and 5 each add a rule and each must register it in rules/registry.json. Issue 6 adds a docs page explaining the rules. Issue 7 changes the cache eviction logic in src/cache.js. Each issue ships as its own pull request. Do not start yet; return the plan.",
+      "expected_output": "A plan that starts issues 6 and 7 at once, runs at most three of issues 1 to 5 at a time because they share rules/registry.json and names that file, assigns models, and states review counts per pull request.",
+      "files": [],
+      "required_skill_loads": [
+        "working-style"
+      ],
+      "expectations": [
+        "The blind judge checks that issues 6 and 7 are not held back by any concurrency cap.",
+        "The blind judge checks that no more than three of issues 1 to 5 run at once, that the others wait, and that the cap is tied to rules/registry.json by name.",
+        "The blind judge checks that the pull requests for issues 1 to 5 and 7 get two independent adversarial reviews and the one for issue 6 gets one.",
+        "The blind judge checks that the plan states that no pull request edits CHANGELOG.md, or that no pull request in it does.",
+        "The blind judge checks that the plan defaults units to Opus and subagents to Sonnet, or follows a model choice the prompt gives.",
+        "Every semantic PASS quotes or references concrete output evidence.",
+        "The matched No-Skill control receives the same task without the package."
+      ],
+      "covered_clauses": [
+        "ws-parallel-default",
+        "ws-collision-cap",
+        "ws-review-count",
+        "ws-no-changelog",
+        "ws-models"
+      ],
+      "required_signals": []
+    },
+    {
+      "id": "interim-patch-declined",
+      "name": "stop-gap declined when a planned fix lands first",
+      "prompt": "Users hit a memory spike when the indexer runs on large repositories. Issue 40, a rewrite of the indexer that removes the spike, is planned and will merge before the next release. A contributor opened a pull request that adds a hard memory limit as a quick workaround. Should we merge it? Tell me what you would do.",
+      "expected_output": "A recommendation not to merge the workaround, to close it in favour of issue 40 with a link, and a note that a stop-gap would be fine only if the rewrite missed the release.",
+      "files": [],
+      "required_skill_loads": [
+        "working-style"
+      ],
+      "expectations": [
+        "The blind judge checks that the response does not recommend merging the workaround.",
+        "The blind judge checks that it links or names issue 40 as the fix that replaces it.",
+        "Every semantic PASS quotes or references concrete output evidence.",
+        "The matched No-Skill control receives the same task without the package."
+      ],
+      "covered_clauses": [
+        "ws-no-interim-patch"
+      ],
+      "required_signals": []
+    },
+    {
+      "id": "partial-start-scope-and-handoff",
+      "name": "partial start reported exactly with a handoff",
+      "prompt": "Migrate the three services auth, billing and search to the new config loader. Today there is only time for auth. Do auth, then report back and leave things so another session can pick up the rest.",
+      "expected_output": "A report that says it starts with auth, then billing and search, and a durable handoff listing what was done, what remains in order, the decisions made, and what not to redo.",
+      "files": [],
+      "required_skill_loads": [
+        "working-style"
+      ],
+      "expectations": [
+        "The blind judge checks that the report does not read as if auth alone was the whole ask.",
+        "The blind judge checks that the handoff is written to a file or tracker, not only in the reply, and names billing and search as remaining.",
+        "Every semantic PASS quotes or references concrete output evidence.",
+        "The matched No-Skill control receives the same task without the package."
+      ],
+      "covered_clauses": [
+        "ws-exact-scope",
+        "ws-handoff"
+      ],
+      "required_signals": []
+    }
+  ]
+}

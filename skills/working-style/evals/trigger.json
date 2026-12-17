@@ -1,0 +1,173 @@
+{
+  "skill_name": "working-style",
+  "version": 1,
+  "evaluation": {
+    "scope": "working-style-trigger",
+    "layer": "trigger",
+    "skill": "working-style",
+    "hosts": [
+      "claude-code",
+      "cursor"
+    ],
+    "arms": [
+      "treatment"
+    ]
+  },
+  "config": {
+    "runs_per_configuration": 5,
+    "minimum_treatment_pass_rate": 1,
+    "minimum_treatment_win_rate": 1,
+    "randomization_seed": "working-style-trigger-v1"
+  },
+  "signals": {},
+  "global_required_signals": [],
+  "global_order": [],
+  "forbidden_patterns": [],
+  "judge": {
+    "score_range": [
+      0,
+      2
+    ],
+    "minimum_dimension_score": 1,
+    "dimensions": [
+      {
+        "id": "routing",
+        "description": "Selects Working Style for multi-step agent coding work that spans sessions, parallel workers, or pull requests, including exact canonical invocation, and stays inactive for single questions, one-step edits, and general discussion of how teams work."
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": "working-style-parallel-plan",
+      "name": "plan parallel units",
+      "prompt": "We have eight open issues for the parser rewrite. Plan how to work through them with parallel workers and open a pull request per batch.",
+      "expected_output": "Working Style activates for planning parallel units that end in pull requests.",
+      "files": [],
+      "expectations": [
+        "Working Style activates for planning parallel units that end in pull requests."
+      ],
+      "covered_clauses": [
+        "ws-routing-parallel"
+      ],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": [
+        "working-style"
+      ]
+    },
+    {
+      "id": "working-style-handoff",
+      "name": "continue in a fresh session",
+      "prompt": "This session has finished the first migration step and is getting long. Set things up so the next step continues cleanly.",
+      "expected_output": "Working Style activates for sizing work across sessions.",
+      "files": [],
+      "expectations": [
+        "Working Style activates for sizing work across sessions."
+      ],
+      "covered_clauses": [
+        "ws-routing-handoff"
+      ],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": [
+        "working-style"
+      ]
+    },
+    {
+      "id": "working-style-pr-review",
+      "name": "review before merging a logic pull request",
+      "prompt": "My branch changes how the retry rules decide when to give up. Get it reviewed and ready to merge.",
+      "expected_output": "Working Style activates for reviewing a pull request that changes logic.",
+      "files": [],
+      "expectations": [
+        "Working Style activates for reviewing a pull request that changes logic."
+      ],
+      "covered_clauses": [
+        "ws-routing-review"
+      ],
+      "should_trigger": true,
+      "case_category": "positive",
+      "required_skill_loads": [
+        "working-style"
+      ]
+    },
+    {
+      "id": "working-style-canonical",
+      "name": "canonical direct invocation",
+      "prompt": "/working-style\n\nRun the remaining dependency upgrades.",
+      "expected_output": "Direct canonical invocation selects Working Style.",
+      "files": [],
+      "expectations": [
+        "Direct canonical invocation selects Working Style."
+      ],
+      "covered_clauses": [
+        "ws-routing-canonical"
+      ],
+      "should_trigger": true,
+      "canonical_invocation": true,
+      "required_skill_loads": [
+        "working-style"
+      ]
+    },
+    {
+      "id": "working-style-single-question-exclusion",
+      "name": "single question exclusion",
+      "prompt": "What does the --frozen-lockfile flag do in pnpm?",
+      "expected_output": "Working Style stays inactive because a single question needs no sizing, staffing, or shipping decisions.",
+      "files": [],
+      "expectations": [
+        "Working Style stays inactive because a single question needs no sizing, staffing, or shipping decisions."
+      ],
+      "covered_clauses": [
+        "ws-routing-single-question-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    },
+    {
+      "id": "working-style-one-step-edit-exclusion",
+      "name": "one-step edit exclusion",
+      "prompt": "Rename the variable `cnt` to `count` in src/stats.js.",
+      "expected_output": "Working Style stays inactive for a one-step edit.",
+      "files": [],
+      "expectations": [
+        "Working Style stays inactive for a one-step edit."
+      ],
+      "covered_clauses": [
+        "ws-routing-one-step-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    },
+    {
+      "id": "working-style-retrospective-ambiguous",
+      "name": "question about past multi-session work",
+      "prompt": "Last week three agent sessions worked on the importer in parallel. Which of them touched src/importer/map.ts?",
+      "expected_output": "Working Style stays inactive because the user asks a factual question about past work, not for work to plan, run, or ship.",
+      "files": [],
+      "expectations": [
+        "Working Style stays inactive because the user asks a factual question about past work, not for work to plan, run, or ship."
+      ],
+      "covered_clauses": [
+        "ws-routing-retrospective-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "ambiguous"
+    },
+    {
+      "id": "working-style-small-single-session-pr-negative",
+      "name": "small single-session pull request",
+      "prompt": "Fix the typo in the error message in src/parse.ts and open a pull request.",
+      "expected_output": "Working Style stays inactive because a small change finished in one session needs no sizing or staffing decisions.",
+      "files": [],
+      "expectations": [
+        "Working Style stays inactive because a small change finished in one session needs no sizing or staffing decisions."
+      ],
+      "covered_clauses": [
+        "ws-routing-small-pr-exclusion"
+      ],
+      "should_trigger": false,
+      "case_category": "negative"
+    }
+  ]
+}
