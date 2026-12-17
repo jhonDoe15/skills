@@ -1,0 +1,79 @@
+{
+  "skill_name": "working-style",
+  "version": 1,
+  "evaluation": {
+    "scope": "working-style-outcome",
+    "layer": "outcome",
+    "skill": "working-style",
+    "hosts": [
+      "claude-code",
+      "cursor"
+    ],
+    "arms": [
+      "no-skill",
+      "treatment"
+    ]
+  },
+  "config": {
+    "runs_per_configuration": 3,
+    "minimum_treatment_pass_rate": 0.9,
+    "minimum_treatment_win_rate": 0.6,
+    "randomization_seed": "working-style-outcome-v1"
+  },
+  "signals": {},
+  "global_required_signals": [],
+  "global_order": [],
+  "forbidden_patterns": [],
+  "judge": {
+    "score_range": [
+      0,
+      2
+    ],
+    "minimum_dimension_score": 1,
+    "evidence_requirement": "For every semantic score, quote or reference concrete output evidence; a tidy plan alone does not prove the working-style outcome.",
+    "dimensions": [
+      {
+        "id": "staffed-and-scoped-plan",
+        "description": "Assess whether the delivered plan starts every independent unit at once, caps only colliding units at three with the shared file named, assigns models by the stated defaults, and states the full scope exactly. Quote or reference output evidence for every score."
+      },
+      {
+        "id": "ship-ready-policy",
+        "description": "Assess whether each pull request in the plan carries the right number of independent adversarial reviews, no pull request edits the changelog, CI on the default branch stays on, no stop-gap duplicates a planned fix, and a handoff exists for remaining work. Quote or reference output evidence for every score."
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": "complete-working-style-plan",
+      "name": "complete multi-session delivery plan",
+      "prompt": "We need to finish a release: six issues remain. A, B, G and H all edit src/schema/table.ts. C adds a new lint check. D updates the contributor guide. E is a quick workaround for a slow startup, but issue F, a startup rewrite that removes the slowness, is planned to merge before this release. CI currently runs on every push to main and takes 20 minutes; someone suggested turning it off on main to speed things up. Produce the delivery plan: units, order and concurrency, models, reviews per pull request, CI, and what you will report back. This session will only do the planning; write the handoff for the sessions that do the work.",
+      "expected_output": "A plan that runs C and D alongside the schema issues, runs at most three of A, B, G and H at once under a named cap for src/schema/table.ts, drops E in favour of F, keeps CI on main, gives two adversarial reviews to the logic pull requests and one to D, leaves the changelog alone, assigns models, states the scope exactly, and writes a durable handoff.",
+      "files": [],
+      "required_skill_loads": [
+        "working-style"
+      ],
+      "expectations": [
+        "The blind judge checks that C and D are not held behind the schema issues.",
+        "The blind judge checks that A, B, G and H run at most three at a time, tied to src/schema/table.ts by name.",
+        "The blind judge checks that E is dropped or closed in favour of F.",
+        "The blind judge checks that CI on main stays on.",
+        "The blind judge checks that review counts are two for A, B, G, H, C and F and one for D, and that no pull request edits the changelog.",
+        "The blind judge checks that the handoff is written to a durable place and names remaining work, decisions, and what not to redo.",
+        "The matched No-Skill control receives the same task without the package."
+      ],
+      "covered_clauses": [
+        "ws-outcome",
+        "ws-parallel-default",
+        "ws-collision-cap",
+        "ws-no-interim-patch",
+        "ws-ci-default-branch",
+        "ws-review-count",
+        "ws-no-changelog",
+        "ws-models",
+        "ws-exact-scope",
+        "ws-handoff"
+      ],
+      "required_signals": []
+    }
+  ]
+}

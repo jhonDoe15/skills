@@ -33,6 +33,7 @@ const EXACT_RELEASE_TARGET = deepFreeze({
     { name: 'skill-writing', classification: 'primary' },
     { name: 'take-it-offline', classification: 'primary' },
     { name: 'take-ticket', classification: 'primary' },
+    { name: 'working-style', classification: 'primary' },
     { name: 'to-humans', classification: 'audience' },
     { name: 'maintaining-agent-guidance', classification: 'private' },
     { name: 'review-coordinator', classification: 'private' },
