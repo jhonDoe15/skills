@@ -58,6 +58,7 @@ notes, with the date each was set:
 | "heavy threads write handoff notes to [a shared handoffs folder] and stop"                                                             | 2026-11-21 |
 | "PRs must NOT edit CHANGELOG.md"                                                                                                         | not dated  |
 | "two adversarial reviews for rule-logic PRs, one for docs/config"                                                                        | not dated  |
+| Every speed result states its projected saving on the big reference runs, in seconds and as a share, and how sure that is             | 2026-12-18 |
 
 Limit: these are one maintainer's preferences, learned on one project. Each rule rests on that
 single source. They are not findings about agent work in general.
@@ -197,6 +198,25 @@ it is installed and routes a unit.
 - **Eval:** none yet.
 - **Revisit if:** projects routinely set weaker rules than these by accident.
 
+### D10. Speed results in proportion to a big run
+
+- **Status:** Adopted, 2026-12-18.
+- **Rule:** *Put speed results in proportion*: next to a small-sample speed result, give "the
+  projected effect on the project's reference runs", in seconds and as a share of the run, with how
+  sure it is and what it rests on, projected from the latest breakdown without a new big run.
+- **Source:** S1.
+- **Evidence:** On 2026-12-18 the maintainer read a pull request summary saying replayed type
+  checks "took about 4 s instead of 6.5 s" and wrote: "We keep getting those sort of comparisons,
+  but we don't really know ... how much do they really mean? How much does it affect a bigger
+  project? ... when we know the relativity or what at stake, we can know how good of a decision was
+  it." That day ten speed pull requests merged, each with small-sample numbers only.
+- **Transfer:** In the S1 project the reference runs are one big Java and one big TypeScript project
+  from the release benchmark round. Other projects name their own. The "no new big benchmark" part
+  comes from S1's rule that big timing runs happen only when the maintainer asks.
+- **Eval:** `role/speed-result-in-proportion`.
+- **Revisit if:** projections turn out too far from the next measured run to guide decisions; then
+  ask for a measured run on the reference instead.
+
 ## Rejected
 
 ### R1. Pull request CI only on the release pull request
@@ -246,3 +266,4 @@ One adversarial review of the first draft (2026-12-17) found:
 - "Independent" reviewers, and "Fix each finding, or answer it" (D8; both from S3, not S1).
 - The *Routing* exclusions.
 - *Completion*.
+- The "no reference runs" fallback in *Put speed results in proportion* (D10).

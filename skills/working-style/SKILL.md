@@ -54,6 +54,20 @@ When you start with part of a larger ask, write "starting with X, then Y and Z",
 step is never read as the whole job. Never word an option or an update so that it suggests a
 smaller or different scope than the real plan.
 
+## Put speed results in proportion
+
+A speed result from a small sample ("4 s instead of 6.5 s") does not show what the change is worth
+on its own. When you report one, also give the projected effect on the project's reference runs,
+the big runs it uses to measure a whole run:
+
+- the saving in seconds, and as a share of the whole run's time;
+- how sure the projection is (measured, estimated, or guess) and what it rests on: which part of
+  the reference run's breakdown it scales, and by how much;
+- "none" for a reference run the change does not touch, with the reason.
+
+Project it from the latest measured breakdown of those runs. Do not run a new big benchmark to get
+it. When the project has no reference runs, say so and give the sample's size next to the result.
+
 ## Choose models
 
 - Default to Opus for the main session and for units.

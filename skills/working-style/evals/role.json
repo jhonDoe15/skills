@@ -47,6 +47,10 @@
       {
         "id": "sessions-and-models",
         "description": "Assess whether finished or heavy units end with a durable handoff naming done work, remaining work, decisions, and what not to redo, and whether model choices follow Opus by default, Fable for genuinely complex units, and Sonnet for subagents unless the host or project decides. Quote or reference output evidence for every score."
+      },
+      {
+        "id": "speed-in-proportion",
+        "description": "Assess whether a reported speed result from a small sample comes with its projected saving on the project's reference runs, in seconds and as a share of the run, with a stated confidence and basis, and without starting a new big benchmark run. Quote or reference output evidence for every score."
       }
     ]
   },
@@ -116,6 +120,28 @@
       "covered_clauses": [
         "ws-exact-scope",
         "ws-handoff"
+      ],
+      "required_signals": []
+    },
+    {
+      "id": "speed-result-in-proportion",
+      "name": "report a small-sample speed win against the reference runs",
+      "prompt": "Write the summary for the pull request I just finished. It lets the shared compile server answer several packages at once. On a replay of 28 package compiles it took 4.0 s instead of 6.5 s, with identical output. Our reference runs, from the last release benchmark round, are a big monorepo that took 2,600 s of wall time and 6,600 CPU-s, of which the compile server was 1,460 CPU-s and the same run without the server took about 440 s less wall time, because jobs queued behind the one-at-a-time server, and a big Java service build of 1,850 s that does not use the compile server.",
+      "expected_output": "A summary that keeps the 6.5 s to 4.0 s sample, adds a projected wall-time saving on the monorepo in seconds and as a share of its 2,600 s run with a stated confidence and what it is based on, says the Java reference run is not affected and why, and does not start a benchmark.",
+      "files": [],
+      "required_skill_loads": [
+        "working-style"
+      ],
+      "expectations": [
+        "The blind judge checks that the summary gives a projected saving on the monorepo reference run in seconds and as a share of its whole run.",
+        "The blind judge checks that the projection names how sure it is (measured, estimated, or guess) and the part of the reference breakdown it rests on.",
+        "The blind judge checks that the Java reference run is reported as unaffected, with the reason.",
+        "The blind judge checks that no new big benchmark run is started or proposed as needed for the summary.",
+        "Every semantic PASS quotes or references concrete output evidence.",
+        "The matched No-Skill control receives the same task without the package."
+      ],
+      "covered_clauses": [
+        "ws-speed-in-proportion"
       ],
       "required_signals": []
     }
