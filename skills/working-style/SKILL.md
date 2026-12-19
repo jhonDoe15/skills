@@ -97,6 +97,9 @@ fine when the planned fix will not make the next release; say so when you propos
 - Fix each finding, or answer it with the reason it does not apply, before merging.
 - When the host cannot start an independent reviewer, do the reviews yourself in sequence and
   report them as not independent.
+- When a review catches a real bug, ask whether a static check (a lint rule, a gate rule, a type
+  check) could catch that class of mistake in any codebase or in the project's own. If one could,
+  file an issue for that check with the finding as evidence. If not, say why in the pull request.
 
 ## Completion
 

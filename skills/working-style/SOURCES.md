@@ -75,6 +75,14 @@ integration branch).
 host cannot start an independent reviewer. `model-routing` chooses an owner and a model slot when
 it is installed and routes a unit.
 
+### S4. Review findings and the maintainer's request, 2026-12-19
+
+Read on 2026-12-19: the pull requests, reviews and session reports of three small changes in the
+S1 project, and the maintainer's question after reading the summary: "Can the bugs that was found
+be turned into rules? Can the threads themselves create those bugs in Nitpicker into findings?"
+
+Limit: one project, three pull requests, five findings, and a question rather than a stated rule.
+
 ## Decisions
 
 ### D1. Focused units, and a written handoff between sessions
@@ -217,6 +225,28 @@ it is installed and routes a unit.
 - **Revisit if:** projections turn out too far from the next measured run to guide decisions; then
   ask for a measured run on the reference instead.
 
+### D11. Bugs that reviews catch become check issues
+
+- **Status:** Adopted, 2026-12-19, on the maintainer's request in S4 (worded as a question).
+- **Rule:** *Pull requests*: "When a review catches a real bug, ask whether a static check (a lint
+  rule, a gate rule, a type check) could catch that class of mistake in any codebase or in the
+  project's own. If one could, file an issue for that check with the finding as evidence. If not,
+  say why in the pull request."
+- **Source:** S4.
+- **Evidence:** In the S1 project (a code-quality gate), three small pull requests had adversarial
+  reviews on 2026-12-19 that caught five gaps: a missing known-difference doc entry, a test cleanup that a
+  failed assertion skipped, false negatives for cast and conditional returns, a skipped review on a
+  docs change, and a gate base that defaulted to the wrong branch. The project's own gate passed
+  every change. The maintainer then asked whether the bugs could become rules and whether the
+  sessions could do that themselves. Two of the five became rule issues; the other three were a
+  coverage question for one analysis, a process step, and a product bug already filed.
+- **Transfer:** That project builds a gate, so a rule issue is close at hand there. In other
+  projects the check can be a lint rule, a gate rule or a type check in whatever tool the
+  project already runs; the step is to ask and record, not to build the check in the same change.
+- **Eval:** none yet.
+- **Revisit if:** most review findings turn out to be cases no check can see, so the step only adds
+  a line to each pull request.
+
 ## Rejected
 
 ### R1. Pull request CI only on the release pull request
@@ -267,3 +297,4 @@ One adversarial review of the first draft (2026-12-17) found:
 - The *Routing* exclusions.
 - *Completion*.
 - The "no reference runs" fallback in *Put speed results in proportion* (D10).
+- The "say why in the pull request" part of D11, and the examples of a static check.
