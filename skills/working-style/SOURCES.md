@@ -56,7 +56,6 @@ notes, with the date each was set:
 | Models: default Opus; Fable "only for genuinely complex units"; Sonnet preferred for subagents                                          | 2026-11-20 |
 | "say scope exactly and clearly in replies and cards. When doing part of a larger ask first, write 'starting with X, then Y and Z'"     | 2026-12-12 |
 | "heavy threads write handoff notes to [a shared handoffs folder] and stop"                                                             | 2026-11-21 |
-| "Can the bugs that was found be turned into rules? Can the threads themselves create those bugs ... into findings?"                     | 2026-12-19 |
 | "PRs must NOT edit CHANGELOG.md"                                                                                                         | not dated  |
 | "two adversarial reviews for rule-logic PRs, one for docs/config"                                                                        | not dated  |
 | Every speed result states its projected saving on the big reference runs, in seconds and as a share, and how sure that is             | 2026-12-18 |
@@ -75,6 +74,14 @@ integration branch).
 `readme-writing` already asks for two independent adversarial reviews and says what to do when the
 host cannot start an independent reviewer. `model-routing` chooses an owner and a model slot when
 it is installed and routes a unit.
+
+### S4. Review findings and the maintainer's request, 2026-12-19
+
+Read on 2026-12-19: the pull requests, reviews and session reports of three small changes in the
+S1 project, and the maintainer's question after reading the summary: "Can the bugs that was found
+be turned into rules? Can the threads themselves create those bugs in Nitpicker into findings?"
+
+Limit: one project, three pull requests, five findings, and a question rather than a stated rule.
 
 ## Decisions
 
@@ -220,21 +227,21 @@ it is installed and routes a unit.
 
 ### D11. Bugs that reviews catch become check issues
 
-- **Status:** Adopted, 2026-12-19.
+- **Status:** Adopted, 2026-12-19, on the maintainer's request in S4 (worded as a question).
 - **Rule:** *Pull requests*: "When a review catches a real bug, ask whether a static check (a lint
   rule, a gate rule, a type check) could catch that class of mistake in any codebase or in the
   project's own. If one could, file an issue for that check with the finding as evidence. If not,
   say why in the pull request."
-- **Source:** S1.
-- **Evidence:** In the S1 project, three small pull requests had adversarial reviews on
-  2026-12-19 that caught five gaps: a missing known-difference doc entry, a test cleanup that a
+- **Source:** S4.
+- **Evidence:** In the S1 project (a code-quality gate), three small pull requests had adversarial
+  reviews on 2026-12-19 that caught five gaps: a missing known-difference doc entry, a test cleanup that a
   failed assertion skipped, false negatives for cast and conditional returns, a skipped review on a
   docs change, and a gate base that defaulted to the wrong branch. The project's own gate passed
   every change. The maintainer then asked whether the bugs could become rules and whether the
   sessions could do that themselves. Two of the five became rule issues; the other three were a
   coverage question for one analysis, a process step, and a product bug already filed.
-- **Transfer:** The S1 project is a code-quality gate, so a rule issue is close at hand there. In
-  other projects the check can be a lint rule, a gate rule or a type check in whatever tool the
+- **Transfer:** That project builds a gate, so a rule issue is close at hand there. In other
+  projects the check can be a lint rule, a gate rule or a type check in whatever tool the
   project already runs; the step is to ask and record, not to build the check in the same change.
 - **Eval:** none yet.
 - **Revisit if:** most review findings turn out to be cases no check can see, so the step only adds
